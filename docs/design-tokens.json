@@ -505,6 +505,10 @@
           "$value": "menuBtn 400ms ease-in-out 300ms alternate infinite",
           "$type": "css"
         }
+      },
+      "in": {
+        "$value": "sliderReveal 450ms var(--ease-reveal) forwards",
+        "$type": "css"
       }
     },
     "loading": {

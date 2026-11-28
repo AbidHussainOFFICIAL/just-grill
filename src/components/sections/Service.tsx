@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { Icon } from "@/components/ui/Icon";
+import { MenuCategoryLink } from "@/components/ui/MenuCategoryLink";
 import { services } from "@/data/services";
 
 // The decorative pattern behind each photo flips when the card is hovered or focused.
@@ -14,20 +16,25 @@ export function Service() {
         <h2 className="mb-4 t-heading">We Offer Top Notch</h2>
 
         <p className="mb-10 sm:mx-auto sm:max-w-measure xl:mb-18">
-          Lorem Ipsum is simply dummy text of the printing and typesetting industry lorem Ipsum has
-          been the industrys standard dummy text ever.
+          From a slow breakfast to late-night cocktails, everything is cooked to order from
+          ingredients we know by name. Choose a category to see what is on the menu.
         </p>
 
-        <ul className="grid gap-10 md:grid-cols-[1fr_1fr] lg:grid-cols-[repeat(3,1fr)] xl:gap-40">
+        <ul className="grid gap-6 md:grid-cols-[1fr_1fr] md:gap-10 lg:grid-cols-[repeat(3,1fr)] xl:gap-40">
           {services.map((service) => (
             <li
               key={service.id}
               className="md:last:col-[1/3] md:last:mx-auto md:last:w-[calc(50%-20px)] lg:last:col-auto lg:last:w-full xl:odd:-translate-y-40"
             >
-              <div className="group/card overflow-hidden">
-                <a
-                  href={service.href}
-                  className={`hover-shine relative z-raised mb-6 py-8 ${patternBehind}`}
+              {/* Phones: a compact row (small photo, text beside it) instead of three tall photos. From 768px: the tall centred card. */}
+              <div className="group/card grid grid-cols-[11.2rem_1fr] items-center gap-5 overflow-hidden text-left md:block md:text-center">
+                {/* The photo and the "View Menu" text are for pointer users. Keyboard and screen-reader
+                    users get the one link in the title, so each card is a single stop. */}
+                <MenuCategoryLink
+                  category={service.category}
+                  aria-hidden
+                  tabIndex={-1}
+                  className={`hover-shine relative z-raised max-md:before:hidden md:mb-6 md:py-8 ${patternBehind}`}
                 >
                   <figure className="aspect-[285/336] overflow-hidden bg-surface-3 trans-base group-focus-within/card:scale-105 group-hover/card:scale-105">
                     <Image
@@ -35,23 +42,35 @@ export function Service() {
                       width={285}
                       height={336}
                       sizes="285px"
-                      alt={service.title}
+                      alt=""
                       className="size-full object-cover"
                     />
                   </figure>
-                </a>
+                </MenuCategoryLink>
 
                 <div>
-                  <h3 className="mb-3 t-card-title">
-                    <a href={service.href}>{service.title}</a>
+                  <h3 className="mb-2 t-card-title">
+                    <MenuCategoryLink
+                      category={service.category}
+                      aria-label={`View the ${service.title.toLowerCase()} menu`}
+                    >
+                      {service.title}
+                    </MenuCategoryLink>
                   </h3>
 
-                  <a
-                    href={service.href}
-                    className="hover-underline mx-auto pb-1 t-label text-gold-400 trans-fast [--ls:var(--tracking-link)] hover:text-fg-strong focus-visible:text-fg-strong"
+                  <p className="mb-3 flex items-center justify-start gap-inline-sm t-small text-fg-muted md:justify-center">
+                    <Icon name="clock" size={16} />
+                    {service.hours}
+                  </p>
+
+                  <MenuCategoryLink
+                    category={service.category}
+                    aria-hidden
+                    tabIndex={-1}
+                    className="hover-underline pb-1 t-label text-gold-400 trans-fast [--ls:var(--tracking-link)] hover:text-fg-strong md:mx-auto"
                   >
                     View Menu
-                  </a>
+                  </MenuCategoryLink>
                 </div>
               </div>
             </li>

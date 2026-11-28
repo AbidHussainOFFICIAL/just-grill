@@ -24,7 +24,8 @@ const iconNames = new Set(
 const NOT_CLASSES = /^(--[\w-]+|device-width|-)$/;
 
 /** CSS selectors used in code (":focus-visible", "a[href],", "button:not(...)") and times ("8:00"). */
-const SELECTOR_OR_TIME = /^(\d{1,2}:\d{2}|:[\w-]+|[a-z]+\[[^\]]*\],?|[\w-]+:not\(.*)$/;
+const SELECTOR_OR_TIME =
+  /^(\d{1,2}:\d{2}|:[\w-]+|[a-z]+\[[^\]]*\],?|[\w-]+:not\(.*|var\(.*|aria-[\w-]+|data-[\w-]+)$/;
 
 function walk(dir, files = []) {
   for (const name of readdirSync(dir)) {

@@ -17,15 +17,16 @@ export function Chefs() {
           been the industrys standard dummy text ever.
         </p>
 
-        <ul className="grid gap-10 md:grid-cols-[1fr_1fr] lg:grid-cols-[repeat(3,1fr)]">
+        <ul className="grid gap-8 md:grid-cols-[1fr_1fr] md:gap-10 lg:grid-cols-[repeat(3,1fr)]">
           {chefs.map((chef) => (
             <li
               key={chef.id}
               className="md:last:col-[1/3] md:last:mx-auto md:last:w-[calc(50%-20px)] lg:last:col-auto lg:last:w-full"
             >
-              <article className="group">
+              {/* Phones: a compact row (small portrait, text beside it). From 768px: the tall centred card. */}
+              <article className="group grid grid-cols-[11.2rem_1fr] items-center gap-5 text-left md:block md:text-center">
                 {/* Portrait, or the gold placeholder until a photo is added in src/data/chefs.ts */}
-                <figure className="hover-shine relative z-raised mb-6 aspect-[3/4] overflow-hidden bg-surface-2">
+                <figure className="hover-shine relative z-raised aspect-[3/4] overflow-hidden bg-surface-2 md:mb-6">
                   {chef.image ? (
                     <Image
                       src={chef.image}
@@ -45,20 +46,25 @@ export function Chefs() {
                   )}
                 </figure>
 
-                <p className="mb-2 t-label text-gold-400 [--ls:var(--tracking-link)]">
-                  {chef.role}
-                </p>
+                {/* One block for all the text, so on phones it sits in the second column beside the portrait. */}
+                <div>
+                  <p className="mb-2 t-label text-gold-400 [--ls:var(--tracking-link)]">
+                    {chef.role}
+                  </p>
 
-                <h3 className="mb-3 t-card-title">{chef.name}</h3>
+                  <h3 className="mb-3 t-card-title">{chef.name}</h3>
 
-                <p className="mx-auto mb-4 max-w-measure t-small text-fg-muted">{chef.bio}</p>
+                  <p className="mb-3 line-clamp-3 max-w-measure t-small text-fg-muted md:mx-auto md:mb-4 md:line-clamp-none">
+                    {chef.bio}
+                  </p>
 
-                <p className="flex items-center justify-center gap-inline-sm t-small">
-                  <Icon name="utensils" size={16} className="text-gold-400" />
-                  <span>
-                    <span className="inline text-fg-muted">Signature:</span> {chef.signature}
-                  </span>
-                </p>
+                  <p className="flex items-center justify-start gap-inline-sm t-small md:justify-center">
+                    <Icon name="utensils" size={16} className="text-gold-400" />
+                    <span>
+                      <span className="inline text-fg-muted">Signature:</span> {chef.signature}
+                    </span>
+                  </p>
+                </div>
               </article>
             </li>
           ))}

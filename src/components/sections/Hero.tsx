@@ -113,7 +113,7 @@ export function Hero() {
 
               <p
                 className={clsx(
-                  "section-subtitle after:mt-3 after:mb-5",
+                  "section-subtitle [--ornament-mb:20px] [--ornament-mt:12px]",
                   reveal,
                   isActive && "animate-reveal-1",
                 )}

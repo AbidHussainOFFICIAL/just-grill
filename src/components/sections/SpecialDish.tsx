@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { specialDish } from "@/data/special-dish";
 
 export function SpecialDish() {
@@ -14,8 +15,8 @@ export function SpecialDish() {
           width={940}
           height={900}
           sizes="(min-width: 992px) 50vw, 100vw"
-          alt="special dish"
-          className="size-full object-cover"
+          alt={specialDish.imageAlt}
+          className="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-auto lg:size-full"
         />
       </div>
 
@@ -26,25 +27,40 @@ export function SpecialDish() {
             src="/images/badge-1.png"
             width={28}
             height={41}
-            alt="badge"
+            alt=""
             className="mx-auto mb-3 lg:absolute lg:top-3 lg:-left-10 lg:animate-move"
           />
 
-          <p className="section-subtitle lg:after:mx-0" id="dish-label">
+          {/* From 992px the text is left-aligned, so the ornament under the label is too. */}
+          <p className="section-subtitle lg:[--ornament-mx:0px]" id="dish-label">
             Special Dish
           </p>
 
           <h2 className="t-heading">{specialDish.title}</h2>
 
-          <p className="mt-4 mb-10">{specialDish.text}</p>
+          <p className="mt-4 mb-6">{specialDish.text}</p>
 
-          <div className="mb-10 flex items-center justify-center gap-5 lg:justify-start">
-            <del className="text-fg-faint line-through">{specialDish.oldPrice}</del>
+          {/* Phones: the price on its own line, then the two labels. From 575px: all on one row. */}
+          <div className="mb-4 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-5 lg:justify-start">
             <span className="t-figure text-gold-400 tabular-nums">{specialDish.price}</span>
+
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <span className="bg-gold-400 px-3 py-1 t-label text-surface-0">
+                {specialDish.tag}
+              </span>
+              <span className="border border-line-ui px-3 py-1 t-label text-fg-body">
+                {specialDish.dietary}
+              </span>
+            </div>
           </div>
 
-          <Button href="#menu" className="mx-auto lg:mx-0">
-            View All Menu
+          <p className="mb-10 flex items-center justify-center gap-inline-sm t-small text-fg-muted lg:justify-start">
+            <Icon name="clock" size={16} />
+            {specialDish.availability}
+          </p>
+
+          <Button href="#reservation" className="mx-auto lg:mx-0">
+            Reserve A Table
           </Button>
         </div>
       </div>

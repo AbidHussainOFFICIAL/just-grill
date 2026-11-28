@@ -129,3 +129,14 @@ play icons.
 - Phones: the open status and address row was removed and the badge made quieter, so the hero is calm.
 - Bugs fixed: the open status broke onto two lines and the chef "Signature:" label sat on its own line (spans are blocks in the
   base style); the class checker no longer reports custom property names (like `--hero-delay`) as classes.
+
+## 7. Flavors For Royalty, Our Story, Special Dish and the menu (new work)
+
+Research and decisions are in `docs/sections.md`. Built: menu category tabs with deep links from the service cards, one tab stop
+per card, the "Since 1950" seal as SVG with the spelling fixed, realistic placeholder story and dish copy, a special dish that
+matches its photo, and the ornament under section labels restored (hero and special dish).
+
+### Sections: round 2
+
+The seal's position bug is fixed, the three photo-heavy sections are compact on phones, Our Story and Special Dish are tuned for
+tablets, a responsive checker (`npm run check:responsive`) was added, and the class checker ignores strings that are not classes.

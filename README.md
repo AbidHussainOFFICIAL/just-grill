@@ -31,11 +31,11 @@ src/
   components/
     ui/             Button, Icon, Separator, FormStatus
     layout/         Preloader, Topbar, OpenStatus, Header, Navbar, Footer, NewsletterForm, BackToTop
-    sections/       Hero, Service, About(+Banner), SpecialDish, Menu, Chefs, Testimonial,
+    sections/       Hero, Service, About(+Banner, Badge), SpecialDish, Menu (with category tabs), Chefs, Testimonial,
                     Reservation(+Form), Features, Events
   data/             all site content (contact details, menu, events, nav, ...)
   hooks/            header scroll, hero slider (autoplay, pause, reduced motion), parallax, scroll position, active nav section, open status
-  lib/              form validation, date helper, opening-hours logic, demo request helper
+  lib/              form validation, date helper, opening-hours logic, menu category selection, demo request helper
 docs/brand-kit/     the four brand kit pages (colour, typography, spacing and radius, iconography)
 docs/design-tokens.json   every token in one file (generated, do not edit)
 docs/kit-audit.md   what was checked against each kit and what was fixed
@@ -179,6 +179,38 @@ Research and decisions are in `docs/hero.md`. In short:
   floor. The headline is never taller than 13% of the screen height, so on a short desktop window the whole hero still fits
   without scrolling.
 - **Photos:** only the first is high priority. Add or change slides in `src/data/hero.ts`.
+
+## Flavors For Royalty, Our Story, Special Dish and the menu
+
+Research and decisions are in `docs/sections.md`. In short:
+
+- **Menu tabs:** All, Breakfast, Appetizers, Main Courses, Drinks (`src/data/menu.ts`). Give a dish a `category` and it appears
+  in that tab and in All. The tabs work with the arrow keys, Home and End.
+- **Flavors For Royalty:** each card opens its own menu category (`src/data/services.ts`) and shows when it is served.
+  Each card is one tab stop (the photo and the "View Menu" text are for the mouse), with an accessible name like
+  "View the breakfast menu". An address such as `/#menu-breakfast` opens that tab, so a category can be linked or shared.
+- **Our Story:** copy, quote and photos come from `src/data/about.ts` (placeholder story: since 1950, family-run). The button
+  goes to Our Chefs. The "Since 1950" seal is an SVG (`AboutBadge.tsx`) with the right spelling.
+- **Special Dish:** `src/data/special-dish.ts`. One price, a "Chef's Special" label, a dietary marker, when it is served,
+  and a Reserve A Table button. The dish name matches its photo.
+- **Section labels and ornaments:** the diamond ornament under a section label is set with `[--ornament-mt:..]`,
+  `[--ornament-mx:..]` and `[--ornament-mb:..]`. Never use `after:` utilities on `.section-subtitle`: they replace the
+  ornament with an empty content (that is why it had vanished in the hero and the special dish).
+
+## Checking the layout on every screen size
+
+```bash
+npx playwright install chromium     # once
+npm run build && npm run start      # terminal 1: the site on port 3000
+npm run check:responsive            # terminal 2
+```
+
+It opens the site at 16 widths from 320px to 1920px and reports sideways scrolling, elements that stick out of the screen,
+and (under 1024px) tap targets smaller than 24px. It also saves a full-page screenshot per width in `responsive-report/`
+(ignored by git), so you can look at every size. Run it after layout changes.
+
+Layout rules in use: phones (under 575px), tablets (575 to 991px) and desktops are designed separately. On phones the three
+big photo sections (Flavors For Royalty, Our Chefs, and the Our Story images) are compact, so scrolling stays short.
 
 ## Forms (demo)
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { about } from "@/data/about";
 import { siteConfig } from "@/data/site";
 import { AboutBanner } from "./AboutBanner";
 
@@ -15,19 +16,24 @@ export function About() {
       <div className="container-x grid gap-30 sm:gap-20 lg:grid-cols-[0.7fr_1fr] lg:gap-8">
         <div className="2xl:pr-24">
           <p className="section-subtitle" id="about-label">
-            Our Story
+            {about.subtitle}
           </p>
 
-          <h2 className="t-heading">Every Flavor Tells a Story</h2>
+          <h2 className="t-heading">{about.title}</h2>
 
-          <p className="mt-4 mb-8 sm:mx-auto sm:max-w-measure">
-            Lorem Ipsum is simply dummy text of the printingand typesetting industry lorem Ipsum has
-            been the industrys standard dummy text ever since the when an unknown printer took a
-            galley of type and scrambled it to make a type specimen book It has survived not only
-            five centuries, but also the leap into.
-          </p>
+          <p className="mt-4 mb-8 sm:mx-auto sm:max-w-measure">{about.text}</p>
 
-          <div className="t-label">Book Through Call</div>
+          <figure className="mb-8 sm:mx-auto sm:max-w-measure">
+            <blockquote className="t-lead text-fg-strong">
+              &ldquo;{about.quote.text}&rdquo;
+            </blockquote>
+
+            <figcaption className="mt-3 t-label text-gold-400 [--ls:var(--tracking-link)]">
+              {about.quote.author}
+            </figcaption>
+          </figure>
+
+          <div className="t-label">{about.phoneLabel}</div>
 
           <a
             href={story.href}
@@ -36,8 +42,8 @@ export function About() {
             {story.label}
           </a>
 
-          <Button href="#" className="mx-auto mt-6">
-            Read More
+          <Button href={about.cta.href} className="mx-auto mt-6">
+            {about.cta.label}
           </Button>
         </div>
 

@@ -48,9 +48,9 @@
     content: url("/images/separator.svg");
     display: block;
     width: 100px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 4px;
+    /* top, sides, bottom: set per place with [--ornament-mt:..], [--ornament-mx:..], [--ornament-mb:..].
+       (Do not use after: utilities here: they replace the ornament with an empty content.) */
+    margin: var(--ornament-mt, 4px) var(--ornament-mx, auto) var(--ornament-mb, 0px);
   }
 
   /* BUTTON

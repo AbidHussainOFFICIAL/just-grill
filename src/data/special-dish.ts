@@ -1,7 +1,11 @@
+/** Placeholder copy: the photo shows charcoal-grilled wings, so the dish matches it. */
 export const specialDish = {
-  title: "Lobster Tortellini",
-  text: "Lorem Ipsum is simply dummy text of the printingand typesetting industry lorem Ipsum has been the industrys standard dummy text ever since the when an unknown printer took a galley of type.",
-  oldPrice: "$40.00",
+  title: "Charcoal-Grilled Chicken Wings",
+  text: "Free-range wings marinated overnight in smoked paprika and honey, finished over charcoal and served with our house chilli sauce and fresh herbs.",
   price: "$20.00",
+  tag: "Chef's Special",
+  dietary: "Gluten free",
+  availability: "Served daily, 5:00 – 10:00 pm",
   image: "/images/special-dish-banner.jpg",
+  imageAlt: "Charcoal-grilled chicken wings on a slate board with chilli sauce and herbs",
 } as const;

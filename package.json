@@ -14,7 +14,8 @@
     "check:classes": "node scripts/check-classes.mjs",
     "compare": "node scripts/visual-compare.mjs",
     "tokens": "node scripts/export-tokens.mjs",
-    "tokens:check": "node scripts/export-tokens.mjs --check"
+    "tokens:check": "node scripts/export-tokens.mjs --check",
+    "check:responsive": "node scripts/responsive-check.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

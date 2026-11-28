@@ -13,11 +13,20 @@ export interface HeroSlide {
   image: string;
 }
 
+/** Menu categories. Each service card on the home page opens one of them. */
+export type MenuCategory = "breakfast" | "appetizers" | "mains" | "drinks";
+
+/** The menu tabs: every category, plus "all". */
+export type MenuTab = "all" | MenuCategory;
+
 export interface ServiceItem {
   id: number;
   title: string;
   image: string;
-  href: string;
+  /** The menu category this card opens */
+  category: MenuCategory;
+  /** When it is served, shown under the title */
+  hours: string;
 }
 
 export interface MenuItem {
@@ -26,6 +35,7 @@ export interface MenuItem {
   price: string;
   description: string;
   image: string;
+  category: MenuCategory;
   badge?: string;
 }
 
