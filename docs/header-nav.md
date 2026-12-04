@@ -19,14 +19,14 @@
 
 ## Decisions (made with the owner)
 
-| Question       | Decision                                                                                                                                                                    |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Our Chefs      | Build the section in the Grilli theme (ink band, gold labels, Forum names, gold placeholder until photos exist)                                                             |
-| Contact        | Renamed Reservations                                                                                                                                                        |
-| Phones         | No button in the header bar (it looked crowded). Reserve and Call are pinned to the bottom of the menu drawer, where a thumb reaches; the hero keeps its Book A Table badge |
-| Top bar        | Dropped the email (it is in the footer and drawer), added the open or closed status. Address on the left; hours, status and phone together on the right                     |
-| Hide on scroll | Kept, made keyboard-safe                                                                                                                                                    |
-| Menu button    | The original looping animation is kept (the owner prefers it). Close button: 36px circle, 16px icon, 44px tappable area                                                     |
+| Question | Decision |
+|---|---|
+| Our Chefs | Build the section in the Grilli theme (ink band, gold labels, Forum names, gold placeholder until photos exist) |
+| Contact | Renamed Reservations |
+| Phones | No button in the header bar (it looked crowded). Reserve and Call are pinned to the bottom of the menu drawer, where a thumb reaches; the hero keeps its Book A Table badge |
+| Top bar | Dropped the email (it is in the footer and drawer), added the open or closed status. Address on the left; hours, status and phone together on the right |
+| Hide on scroll | Kept, made keyboard-safe |
+| Menu button | The original looping animation is kept (the owner prefers it). Close button: 36px circle, 16px icon, 44px tappable area |
 
 ## Dummy hours made consistent
 

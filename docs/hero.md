@@ -16,12 +16,12 @@
 
 ## Decisions (made with the owner)
 
-| Question             | Decision                                                                                                                                                                                       |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Slider or one image  | Keep the three-slide slider, with proper controls                                                                                                                                              |
-| Buttons              | Keep the single View Our Menu button and the Book A Table badge; improve both                                                                                                                  |
+| Question | Decision |
+|---|---|
+| Slider or one image | Keep the three-slide slider, with proper controls |
+| Buttons | Keep the single View Our Menu button and the Book A Table badge; improve both |
 | Dots and open status | Progress lines instead of dots. The open status and address were tried on phones and removed: they made the hero cluttered. They stay in the top bar (desktop), the menu drawer and the footer |
-| Reveal timing        | Tightened: the button is up in about half a second instead of two to three                                                                                                                     |
+| Reveal timing | Tightened: the button is up in about half a second instead of two to three |
 
 ## What was fixed or added
 

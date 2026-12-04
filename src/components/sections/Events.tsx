@@ -8,7 +8,7 @@ export function Events() {
       <div className="container-x sm:mx-auto sm:max-w-phone md:max-w-tablet lg:max-w-none xl:max-w-page">
         <p className="section-subtitle text-center">Recent Updates</p>
 
-        <h2 className="mb-10 text-center t-heading">Upcoming Event</h2>
+        <h2 className="t-heading mb-10 text-center">Upcoming Event</h2>
 
         <ul className="grid gap-10 md:grid-cols-[1fr_1fr] lg:grid-cols-[repeat(3,1fr)]">
           {events.map((event) => (
@@ -24,11 +24,11 @@ export function Events() {
                     height={450}
                     sizes="(min-width: 992px) 350px, 100vw"
                     alt=""
-                    className="size-full object-cover trans-base group-focus-within:scale-105 group-hover:scale-105"
+                    className="size-full object-cover trans-base group-hover:scale-105 group-focus-within:scale-105"
                   />
 
                   <time
-                    className="absolute top-8 left-6 bg-surface-0 px-3 py-1 t-label text-gold-400"
+                    className="t-label absolute top-8 left-6 bg-surface-0 px-3 py-1 text-gold-400"
                     dateTime={event.datetime}
                   >
                     {event.displayDate}
@@ -36,9 +36,9 @@ export function Events() {
                 </div>
 
                 <div className="caption-scrim absolute bottom-0 w-full px-8 pt-8 pb-6">
-                  <p className="mb-1 text-center t-overline text-gold-400">{event.subtitle}</p>
+                  <p className="t-overline mb-1 text-center text-gold-400">{event.subtitle}</p>
 
-                  <h3 className="text-center t-item-title">{event.title}</h3>
+                  <h3 className="t-item-title text-center">{event.title}</h3>
                 </div>
               </div>
             </li>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { specialDish } from "@/data/special-dish";
+import { formatPrice } from "@/lib/format";
 
 export function SpecialDish() {
   return (
@@ -42,19 +43,17 @@ export function SpecialDish() {
 
           {/* Phones: the price on its own line, then the two labels. From 575px: all on one row. */}
           <div className="mb-4 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-5 lg:justify-start">
-            <span className="t-figure text-gold-400 tabular-nums">{specialDish.price}</span>
+            <span className="t-figure text-gold-400 tabular-nums">{formatPrice(specialDish.price)}</span>
 
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <span className="bg-gold-400 px-3 py-1 t-label text-surface-0">
-                {specialDish.tag}
-              </span>
-              <span className="border border-line-ui px-3 py-1 t-label text-fg-body">
+              <span className="t-label bg-gold-400 px-3 py-1 text-surface-0">{specialDish.tag}</span>
+              <span className="t-label border border-line-ui px-3 py-1 text-fg-body">
                 {specialDish.dietary}
               </span>
             </div>
           </div>
 
-          <p className="mb-10 flex items-center justify-center gap-inline-sm t-small text-fg-muted lg:justify-start">
+          <p className="t-small mb-10 flex items-center justify-center gap-inline-sm text-fg-muted lg:justify-start">
             <Icon name="clock" size={16} />
             {specialDish.availability}
           </p>

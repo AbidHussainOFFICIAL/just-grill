@@ -24,11 +24,9 @@ export function About() {
           <p className="mt-4 mb-8 sm:mx-auto sm:max-w-measure">{about.text}</p>
 
           <figure className="mb-8 sm:mx-auto sm:max-w-measure">
-            <blockquote className="t-lead text-fg-strong">
-              &ldquo;{about.quote.text}&rdquo;
-            </blockquote>
+            <blockquote className="t-lead text-fg-strong">&ldquo;{about.quote.text}&rdquo;</blockquote>
 
-            <figcaption className="mt-3 t-label text-gold-400 [--ls:var(--tracking-link)]">
+            <figcaption className="t-label mt-3 text-gold-400 [--ls:var(--tracking-link)]">
               {about.quote.author}
             </figcaption>
           </figure>
@@ -37,7 +35,7 @@ export function About() {
 
           <a
             href={story.href}
-            className="hover-underline mx-auto t-figure text-gold-400 after:-bottom-inline-xs"
+            className="hover-underline t-figure mx-auto text-gold-400 after:-bottom-inline-xs"
           >
             {story.label}
           </a>

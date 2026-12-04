@@ -29,14 +29,19 @@ export interface ServiceItem {
   hours: string;
 }
 
+/** Short dietary tags shown on a dish: vegetarian, vegan, gluten free. */
+export type DietTag = "V" | "VG" | "GF";
+
 export interface MenuItem {
   id: number;
   title: string;
-  price: string;
+  /** In the site's currency (see siteConfig); shown with formatPrice() */
+  price: number;
   description: string;
   image: string;
   category: MenuCategory;
   badge?: string;
+  diet?: DietTag[];
 }
 
 export interface EventItem {
@@ -61,10 +66,12 @@ export interface ChefItem {
   id: number;
   name: string;
   role: string;
+  /** Training and time at the restaurant, one short line */
+  background: string;
   bio: string;
-  /** The dish the chef is known for */
-  signature: string;
-  /** Portrait (3:4). Without one, a gold placeholder is shown. */
+  /** The id of the dish on the menu (src/data/menu.ts) that this chef is known for */
+  signatureId: number;
+  /** Portrait (3:4). Without one, a panel with the chef's initials is shown. */
   image?: string;
 }
 

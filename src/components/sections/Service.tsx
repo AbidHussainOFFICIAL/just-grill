@@ -13,7 +13,7 @@ export function Service() {
       <div className="container-x sm:mx-auto sm:max-w-phone md:max-w-tablet lg:max-w-none xl:max-w-page">
         <p className="section-subtitle">Flavors For Royalty</p>
 
-        <h2 className="mb-4 t-heading">We Offer Top Notch</h2>
+        <h2 className="t-heading mb-4">We Offer Top Notch</h2>
 
         <p className="mb-10 sm:mx-auto sm:max-w-measure xl:mb-18">
           From a slow breakfast to late-night cocktails, everything is cooked to order from
@@ -34,9 +34,9 @@ export function Service() {
                   category={service.category}
                   aria-hidden
                   tabIndex={-1}
-                  className={`hover-shine relative z-raised max-md:before:hidden md:mb-6 md:py-8 ${patternBehind}`}
+                  className={`hover-shine relative z-raised md:mb-6 md:py-8 max-md:before:hidden ${patternBehind}`}
                 >
-                  <figure className="aspect-[285/336] overflow-hidden bg-surface-3 trans-base group-focus-within/card:scale-105 group-hover/card:scale-105">
+                  <figure className="aspect-[285/336] overflow-hidden bg-surface-3 trans-base group-hover/card:scale-105 group-focus-within/card:scale-105">
                     <Image
                       src={service.image}
                       width={285}
@@ -49,7 +49,7 @@ export function Service() {
                 </MenuCategoryLink>
 
                 <div>
-                  <h3 className="mb-2 t-card-title">
+                  <h3 className="t-card-title mb-2">
                     <MenuCategoryLink
                       category={service.category}
                       aria-label={`View the ${service.title.toLowerCase()} menu`}
@@ -58,7 +58,7 @@ export function Service() {
                     </MenuCategoryLink>
                   </h3>
 
-                  <p className="mb-3 flex items-center justify-start gap-inline-sm t-small text-fg-muted md:justify-center">
+                  <p className="t-small mb-3 flex items-center justify-start gap-inline-sm text-fg-muted md:justify-center">
                     <Icon name="clock" size={16} />
                     {service.hours}
                   </p>
@@ -67,7 +67,7 @@ export function Service() {
                     category={service.category}
                     aria-hidden
                     tabIndex={-1}
-                    className="hover-underline pb-1 t-label text-gold-400 trans-fast [--ls:var(--tracking-link)] hover:text-fg-strong md:mx-auto"
+                    className="hover-underline t-label pb-1 text-gold-400 [--ls:var(--tracking-link)] trans-fast hover:text-fg-strong md:mx-auto"
                   >
                     View Menu
                   </MenuCategoryLink>

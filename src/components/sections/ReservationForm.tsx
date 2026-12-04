@@ -62,7 +62,7 @@ export function ReservationForm() {
       onSubmit={handleSubmit(onValid, onInvalid)}
       noValidate
     >
-      <h2 className="text-center t-heading">Online Reservation</h2>
+      <h2 className="t-heading text-center">Online Reservation</h2>
 
       <p className="mb-10 text-center">
         Booking request{" "}

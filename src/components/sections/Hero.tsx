@@ -126,7 +126,7 @@ export function Hero() {
                 {slide.titleLines[1]}
               </Heading>
 
-              <p className={clsx("mt-3 mb-10 t-lead", reveal, isActive && "animate-reveal-3")}>
+              <p className={clsx("t-lead mt-3 mb-10", reveal, isActive && "animate-reveal-3")}>
                 {slide.text}
               </p>
 
@@ -199,10 +199,7 @@ export function Hero() {
                         state === "done" && "[transform:scaleX(1)]",
                         state === "active" &&
                           (canAutoplay
-                            ? clsx(
-                                "animate-hero-progress",
-                                !isRunning && "[animation-play-state:paused]",
-                              )
+                            ? clsx("animate-hero-progress", !isRunning && "[animation-play-state:paused]")
                             : "[transform:scaleX(1)]"),
                       )}
                     />

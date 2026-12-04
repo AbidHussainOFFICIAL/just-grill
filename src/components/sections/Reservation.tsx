@@ -15,14 +15,14 @@ export function Reservation() {
         <div className="-mt-overlap bg-surface-0 lg:grid lg:grid-cols-[1fr_0.5fr]">
           <ReservationForm />
 
-          <div className="bg-[url('/images/form-pattern.png')] bg-left-top bg-repeat px-5 pt-10 pb-8 text-center xl:px-16 xl:pt-18 xl:pb-18">
-            <h2 className="mb-10 text-center t-heading">Contact Us</h2>
+          <div className="bg-[url('/images/form-pattern.png')] bg-repeat bg-left-top px-5 pt-10 pb-8 text-center xl:px-16 xl:pt-18 xl:pb-18">
+            <h2 className="t-heading mb-10 text-center">Contact Us</h2>
 
             <p className={label}>Booking Request</p>
 
             <a
               href={phones.booking.href}
-              className="hover-underline mx-auto t-figure text-gold-400 after:-bottom-inline-xs"
+              className="hover-underline t-figure mx-auto text-gold-400 after:-bottom-inline-xs"
             >
               {phones.booking.label}
             </a>

@@ -21,9 +21,7 @@ import { chromium } from "playwright";
 const SITE_URL = process.env.SITE_URL ?? "http://localhost:3000";
 const OUT = "responsive-report";
 const HEIGHT = 800;
-const WIDTHS = [
-  320, 360, 375, 390, 414, 480, 600, 768, 820, 1024, 1180, 1280, 1366, 1440, 1536, 1920,
-];
+const WIDTHS = [320, 360, 375, 390, 414, 480, 600, 768, 820, 1024, 1180, 1280, 1366, 1440, 1536, 1920];
 
 mkdirSync(OUT, { recursive: true });
 
@@ -43,18 +41,14 @@ for (const width of WIDTHS) {
   try {
     await page.goto(SITE_URL, { waitUntil: "load" });
   } catch (error) {
-    console.error(
-      `Could not open ${SITE_URL}. Is the site running? (npm run build && npm run start)\n`,
-    );
+    console.error(`Could not open ${SITE_URL}. Is the site running? (npm run build && npm run start)\n`);
     console.error(String(error));
     await browser.close();
     process.exit(1);
   }
 
   // The preloader lifts when the page has loaded.
-  await page
-    .waitForFunction(() => document.body.classList.contains("loaded"), null, { timeout: 15000 })
-    .catch(() => {});
+  await page.waitForFunction(() => document.body.classList.contains("loaded"), null, { timeout: 15000 }).catch(() => {});
 
   // Scroll through the page so lazy images load, then back to the top.
   await page.evaluate(async () => {
@@ -118,9 +112,7 @@ for (const width of WIDTHS) {
 
       const box = element.getBoundingClientRect();
       if ((box.right > viewWidth + 1 || box.left < -1) && !isClipped(element)) {
-        stickingOut.push(
-          `${describe(element)} (${Math.round(box.left)} to ${Math.round(box.right)})`,
-        );
+        stickingOut.push(`${describe(element)} (${Math.round(box.left)} to ${Math.round(box.right)})`);
       }
     }
 
@@ -134,9 +126,7 @@ for (const width of WIDTHS) {
 
         const box = element.getBoundingClientRect();
         if (box.width < 24 || box.height < 24) {
-          smallTargets.push(
-            `${describe(element)} (${Math.round(box.width)} x ${Math.round(box.height)})`,
-          );
+          smallTargets.push(`${describe(element)} (${Math.round(box.width)} x ${Math.round(box.height)})`);
         }
       }
     }
@@ -157,10 +147,7 @@ for (const width of WIDTHS) {
 
   const label = bad ? "PROBLEM" : result.smallTargets.length ? "ok, small tap targets" : "ok";
   console.log(`${String(width).padStart(5)}px  ${label}`);
-  if (result.sideways)
-    console.log(
-      `        sideways scroll: the page is ${result.pageWidth}px wide on a ${result.viewWidth}px screen`,
-    );
+  if (result.sideways) console.log(`        sideways scroll: the page is ${result.pageWidth}px wide on a ${result.viewWidth}px screen`);
   for (const item of result.stickingOut) console.log(`        sticks out: ${item}`);
   for (const item of result.smallTargets) console.log(`        small tap target: ${item}`);
 
@@ -169,9 +156,5 @@ for (const width of WIDTHS) {
 
 await browser.close();
 
-console.log(
-  failures
-    ? `\n${failures} width(s) with problems. Screenshots are in ./${OUT}.`
-    : `\nNo layout problems found. Screenshots are in ./${OUT}.`,
-);
+console.log(failures ? `\n${failures} width(s) with problems. Screenshots are in ./${OUT}.` : `\nNo layout problems found. Screenshots are in ./${OUT}.`);
 process.exit(failures ? 1 : 0);

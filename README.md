@@ -50,16 +50,16 @@ The four kit pages in `docs/brand-kit/` are the specification; this section maps
 
 ### Colour (`--color-*`)
 
-| Use             | Tokens                                                                                                                                                              | Utility examples                     |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| Surfaces        | `surface-0` ink (sections, footer, drawer), `surface-1` base (page), `surface-2` raised (inputs, solid header), `surface-3` hover and disabled, `surface-4` pressed | `bg-surface-0`                       |
-| Lines           | `line-subtle` (dividers), `line-ui` (input borders, 3:1)                                                                                                            | `border-line-subtle`                 |
-| Text            | `fg-strong` (headings), `fg-body`, `fg-muted`, `fg-faint` (placeholders, old prices)                                                                                | `text-fg-muted`                      |
-| Brand           | `gold-50` to `gold-950` (gold-400 is the brand gold)                                                                                                                | `text-gold-400`, `hover:bg-gold-300` |
-| Secondary       | `claret-50` to `claret-950` (fills and tags only, up to 2% of a page)                                                                                               | `bg-claret-600`                      |
-| Status          | `success`, `warning`, `error`, `info`, each `-tint`, `-border`, `-solid`, `-text`                                                                                   | `bg-error-tint text-error-text`      |
-| Light colourway | `paper`, `ink`, `warm-50` to `warm-950` (print, menus, profile)                                                                                                     |                                      |
-| Scrims          | `scrim-light`, `scrim-default`, `scrim-heavy` (ink at 40, 60, 80%)                                                                                                  | `bg-scrim-heavy`                     |
+| Use | Tokens | Utility examples |
+|---|---|---|
+| Surfaces | `surface-0` ink (sections, footer, drawer), `surface-1` base (page), `surface-2` raised (inputs, solid header), `surface-3` hover and disabled, `surface-4` pressed | `bg-surface-0` |
+| Lines | `line-subtle` (dividers), `line-ui` (input borders, 3:1) | `border-line-subtle` |
+| Text | `fg-strong` (headings), `fg-body`, `fg-muted`, `fg-faint` (placeholders, old prices) | `text-fg-muted` |
+| Brand | `gold-50` to `gold-950` (gold-400 is the brand gold) | `text-gold-400`, `hover:bg-gold-300` |
+| Secondary | `claret-50` to `claret-950` (fills and tags only, up to 2% of a page) | `bg-claret-600` |
+| Status | `success`, `warning`, `error`, `info`, each `-tint`, `-border`, `-solid`, `-text` | `bg-error-tint text-error-text` |
+| Light colourway | `paper`, `ink`, `warm-50` to `warm-950` (print, menus, profile) | |
+| Scrims | `scrim-light`, `scrim-default`, `scrim-heavy` (ink at 40, 60, 80%) | `bg-scrim-heavy` |
 
 Old token names were replaced: `smoky-black-*` and `eerie-black-*` became the surfaces, `quick-silver` became
 `fg-muted`, `davys-grey` became `fg-faint`, `white-a10/a20` became `line-ui` and `line-subtle`.
@@ -70,19 +70,19 @@ Old token names were replaced: `smoky-black-*` and `eerie-black-*` became the su
 - Ten fluid size tokens `--text-xs` to `--text-6xl` (375px to 1440px, rem plus vw).
 - Eleven roles, applied as classes. Colour is set separately.
 
-| Role           | Face        | Used for                                                      |
-| -------------- | ----------- | ------------------------------------------------------------- |
-| `t-display`    | Forum       | Hero headline                                                 |
-| `t-heading`    | Forum       | Section titles                                                |
-| `t-subheading` | Forum       | Testimonial quote                                             |
-| `t-card-title` | Forum       | Service titles, newsletter title                              |
-| `t-item-title` | Forum       | Menu names and prices, feature and event titles               |
-| `t-figure`     | DM Sans 500 | Phone numbers, special price                                  |
-| `t-lead`       | DM Sans     | Sub-lines under headlines                                     |
-| `t-body`       | DM Sans     | Paragraphs (the page default: line height 1.65, +0.01em)      |
-| `t-small`      | DM Sans     | Card text, top bar                                            |
-| `t-label`      | DM Sans 600 | Navigation, buttons, tags, dates (uppercase, tracking `--ls`) |
-| `t-overline`   | DM Sans 600 | Section subtitles (uppercase, wide tracking)                  |
+| Role | Face | Used for |
+|---|---|---|
+| `t-display` | Forum | Hero headline |
+| `t-heading` | Forum | Section titles |
+| `t-subheading` | Forum | Testimonial quote |
+| `t-card-title` | Forum | Service titles, newsletter title |
+| `t-item-title` | Forum | Menu names and prices, feature and event titles |
+| `t-figure` | DM Sans 500 | Phone numbers, special price |
+| `t-lead` | DM Sans | Sub-lines under headlines |
+| `t-body` | DM Sans | Paragraphs (the page default: line height 1.65, +0.01em) |
+| `t-small` | DM Sans | Card text, top bar |
+| `t-label` | DM Sans 600 | Navigation, buttons, tags, dates (uppercase, tracking `--ls`) |
+| `t-overline` | DM Sans 600 | Section subtitles (uppercase, wide tracking) |
 
 Forum is confined to the first five roles and never used below about 18px. Inline links inside a sentence use
 `.link-inline` (gold-400, 500, underlined, hover gold-300). Menu prices are Forum (`t-item-title`); the special-dish
@@ -119,12 +119,12 @@ alone: status icons always come with words.
 
 ### Button states
 
-| Variant (`variant=`)     | Default                         | Hover                                                                     | Pressed               | Disabled                     |
-| ------------------------ | ------------------------------- | ------------------------------------------------------------------------- | --------------------- | ---------------------------- |
-| outlined (default)       | gold-400 outline and label      | gold-400 circle fills in, ink label                                       | gold-500 fill         | line-ui outline, faint label |
-| `secondary` (solid gold) | gold-400, ink label (11.7:1)    | ink circle sweeps in, gold outline stays, ivory label (the original look) | surface-2             | flat surface-3, faint label  |
-| `claret`                 | claret-600, ivory label (6.1:1) | claret-hover (5.0:1)                                                      | claret-700 (8.5:1)    | flat surface-3               |
-| `danger`                 | error-solid, ink label (5.0:1)  | danger-hover (6.1:1)                                                      | danger-active (4.5:1) | flat surface-3               |
+| Variant (`variant=`) | Default | Hover | Pressed | Disabled |
+|---|---|---|---|---|
+| outlined (default) | gold-400 outline and label | gold-400 circle fills in, ink label | gold-500 fill | line-ui outline, faint label |
+| `secondary` (solid gold) | gold-400, ink label (11.7:1) | ink circle sweeps in, gold outline stays, ivory label (the original look) | surface-2 | flat surface-3, faint label |
+| `claret` | claret-600, ivory label (6.1:1) | claret-hover (5.0:1) | claret-700 (8.5:1) | flat surface-3 |
+| `danger` | error-solid, ink label (5.0:1) | danger-hover (6.1:1) | danger-active (4.5:1) | flat surface-3 |
 
 Focus ring on every control: 2px gold-300, 2px offset. Text fields are the exception: the border itself turns gold and
 thickens to 2px (no second ring). Status messages (`FormStatus`) come in four tones
@@ -185,10 +185,18 @@ Research and decisions are in `docs/hero.md`. In short:
 Research and decisions are in `docs/sections.md`. In short:
 
 - **Menu tabs:** All, Breakfast, Appetizers, Main Courses, Drinks (`src/data/menu.ts`). Give a dish a `category` and it appears
-  in that tab and in All. The tabs work with the arrow keys, Home and End.
+  in that tab and in All. The tabs work with the arrow keys, Home and End; on phones they scroll sideways.
+- **Dishes:** each photo shows its dish. Prices are plain numbers shown in the site's currency (`currency` and `locale` in
+  `src/data/site.ts`, formatted by `src/lib/format.ts`, so `18.5` shows as £18.50). The price sits on the right of the name,
+  with no leader lines. Dietary tags V, VG and GF sit under the description, with a key and an allergy note under the menu
+  (`dietLabels` and `menuNote` in `src/data/menu.ts`: check both with the kitchen and your local rules before launch).
+- **Chef's pick:** a chef's `signatureId` (`src/data/chefs.ts`) is the id of a dish; that dish gets a "Chef's pick" badge, and
+  the chef card links to it: the menu opens the right tab, scrolls to the dish and highlights it. `/#menu-item-6` opens the
+  same view from outside.
 - **Flavors For Royalty:** each card opens its own menu category (`src/data/services.ts`) and shows when it is served.
   Each card is one tab stop (the photo and the "View Menu" text are for the mouse), with an accessible name like
   "View the breakfast menu". An address such as `/#menu-breakfast` opens that tab, so a category can be linked or shared.
+- **Our Chefs:** the chef cards (`src/data/chefs.ts`) show an initials panel until you add `image` (a 3:4 portrait) to a chef.
 - **Our Story:** copy, quote and photos come from `src/data/about.ts` (placeholder story: since 1950, family-run). The button
   goes to Our Chefs. The "Since 1950" seal is an SVG (`AboutBadge.tsx`) with the right spelling.
 - **Special Dish:** `src/data/special-dish.ts`. One price, a "Chef's Special" label, a dietary marker, when it is served,

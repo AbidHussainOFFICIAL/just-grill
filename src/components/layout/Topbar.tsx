@@ -24,7 +24,7 @@ export function Topbar({ hidden }: TopbarProps) {
   return (
     <div
       className={clsx(
-        "fixed top-0 left-0 z-sticky hidden h-12 w-full items-center border-b border-line-subtle trans-fast sm:flex print:hidden",
+        "fixed top-0 left-0 z-sticky hidden h-12 w-full items-center border-b border-line-subtle trans-fast print:hidden sm:flex",
         hidden && "invisible -translate-y-full",
       )}
     >

@@ -81,9 +81,7 @@ function serveOriginal() {
       return;
     }
 
-    res.writeHead(200, {
-      "Content-Type": MIME[path.extname(file).toLowerCase()] ?? "application/octet-stream",
-    });
+    res.writeHead(200, { "Content-Type": MIME[path.extname(file).toLowerCase()] ?? "application/octet-stream" });
     createReadStream(file).pipe(res);
   });
 
@@ -134,18 +132,14 @@ async function fullShot(page, url, width) {
   });
   await page.waitForTimeout(400);
 
-  const bands = await page.evaluate(
-    (sections) =>
-      sections.flatMap(([selector, label]) => {
-        const element = document.querySelector(selector);
-        if (!element) return [];
-        const box = element.getBoundingClientRect();
-        return [
-          { label, top: Math.round(box.top + window.scrollY), height: Math.round(box.height) },
-        ];
-      }),
-    SECTIONS,
-  );
+  const bands = await page.evaluate((sections) =>
+    sections.flatMap(([selector, label]) => {
+      const element = document.querySelector(selector);
+      if (!element) return [];
+      const box = element.getBoundingClientRect();
+      return [{ label, top: Math.round(box.top + window.scrollY), height: Math.round(box.height) }];
+    }),
+  SECTIONS);
 
   const image = await page.screenshot({ fullPage: true });
   return { image, bands };
@@ -200,9 +194,7 @@ const flag = (percent) => (percent > 2 ? "  <-- CHECK" : percent > 0.5 ? "  (sma
 
 async function main() {
   if (!existsSync(path.join(ORIGINAL_DIR, "index.html"))) {
-    console.error(
-      `Could not find index.html in ${ORIGINAL_DIR}. Set ORIGINAL_DIR to the original site folder.`,
-    );
+    console.error(`Could not find index.html in ${ORIGINAL_DIR}. Set ORIGINAL_DIR to the original site folder.`);
     process.exit(1);
   }
 
@@ -215,18 +207,12 @@ async function main() {
     for (const width of WIDTHS) {
       console.log(`\n=== ${width}px wide ===`);
 
-      const top = compare(
-        await topShot(page, ORIGINAL_URL, width),
-        await topShot(page, NEW_URL, width),
-      );
+      const top = compare(await topShot(page, ORIGINAL_URL, width), await topShot(page, NEW_URL, width));
       save(`${width}-top`, top);
       console.log(`top of page      ${top.percent.toFixed(2)}% different${flag(top.percent)}`);
 
       if (width < 1200) {
-        const menu = compare(
-          await menuShot(page, ORIGINAL_URL, width),
-          await menuShot(page, NEW_URL, width),
-        );
+        const menu = compare(await menuShot(page, ORIGINAL_URL, width), await menuShot(page, NEW_URL, width));
         save(`${width}-menu-open`, menu);
         console.log(`mobile menu open ${menu.percent.toFixed(2)}% different${flag(menu.percent)}`);
       }
@@ -237,20 +223,14 @@ async function main() {
       save(`${width}-full`, full);
 
       console.log(`full page        ${full.percent.toFixed(2)}% different${flag(full.percent)}`);
-      console.log(
-        `page height      original ${full.heights[0]}px, new ${full.heights[1]}px${full.heights[0] === full.heights[1] ? "" : "  <-- CHECK"}`,
-      );
+      console.log(`page height      original ${full.heights[0]}px, new ${full.heights[1]}px${full.heights[0] === full.heights[1] ? "" : "  <-- CHECK"}`);
       for (const { label, percent } of full.perSection) {
         console.log(`  ${label.padEnd(14)} ${percent.toFixed(2)}%${flag(percent)}`);
       }
     }
 
-    console.log(
-      `\nImages saved in ./${OUT_DIR}. Open the "-diff.png" files: red marks the differences.`,
-    );
-    console.log(
-      "Reading the numbers: under 0.5% is normal font/antialiasing noise; over 2% deserves a look.",
-    );
+    console.log(`\nImages saved in ./${OUT_DIR}. Open the "-diff.png" files: red marks the differences.`);
+    console.log("Reading the numbers: under 0.5% is normal font/antialiasing noise; over 2% deserves a look.");
   } finally {
     await browser.close();
     server.close();

@@ -7,6 +7,7 @@
 \*-----------------------------------*/
 
 @layer components {
+
   /* PAGE FRAME */
 
   .container-x {
@@ -23,13 +24,17 @@
   }
 
   @media (min-width: 1200px) {
+
     .container-x {
       max-width: var(--container-page);
       width: 100%;
       margin-left: auto;
       margin-right: auto;
     }
+
   }
+
+
 
   /* SECTION SUBTITLE (gold overline with the ornament underneath) */
 
@@ -45,13 +50,15 @@
   }
 
   .section-subtitle::after {
-    content: url("/images/separator.svg");
+    content: url('/images/separator.svg');
     display: block;
     width: 100px;
     /* top, sides, bottom: set per place with [--ornament-mt:..], [--ornament-mx:..], [--ornament-mb:..].
        (Do not use after: utilities here: they replace the ornament with an empty content.) */
     margin: var(--ornament-mt, 4px) var(--ornament-mx, auto) var(--ornament-mb, 0px);
   }
+
+
 
   /* BUTTON
    * Outlined (default): a gold circle fills in on hover. Solid (.btn-secondary):
@@ -88,9 +95,7 @@
   }
 
   .btn-label,
-  .btn-label-hover {
-    transition: all var(--motion-fast) ease;
-  }
+  .btn-label-hover { transition: all var(--motion-fast) ease; }
 
   .btn-label-hover {
     position: absolute;
@@ -101,40 +106,28 @@
     color: var(--color-surface-0);
   }
 
-  .btn:is(:hover, :focus-visible)::before {
-    bottom: -50%;
-  }
+  .btn:is(:hover, :focus-visible)::before { bottom: -50%; }
 
-  .btn:is(:hover, :focus-visible) .btn-label {
-    transform: translateY(-40px);
-  }
+  .btn:is(:hover, :focus-visible) .btn-label { transform: translateY(-40px); }
 
   .btn:is(:hover, :focus-visible) .btn-label-hover {
     top: 50%;
     transform: translate(-50%, -50%);
   }
 
-  .btn:active::before {
-    background-color: var(--color-gold-500);
-  }
+  .btn:active::before { background-color: var(--color-gold-500); }
 
   .btn-secondary {
     background-color: var(--color-gold-400);
     color: var(--color-surface-0);
   }
 
-  .btn-secondary::before {
-    background-color: var(--color-surface-0);
-  }
+  .btn-secondary::before { background-color: var(--color-surface-0); }
 
-  .btn-secondary .btn-label-hover {
-    color: var(--color-fg-strong);
-  }
+  .btn-secondary .btn-label-hover { color: var(--color-fg-strong); }
 
   .btn-secondary:active,
-  .btn-secondary:active::before {
-    background-color: var(--color-surface-2);
-  }
+  .btn-secondary:active::before { background-color: var(--color-surface-2); }
 
   /* Claret: the quiet secondary (default claret-600, hover claret-hover, pressed claret-700) */
   .btn-claret {
@@ -143,18 +136,12 @@
     color: var(--color-fg-body);
   }
 
-  .btn-claret::before {
-    background-color: var(--color-claret-hover);
-  }
+  .btn-claret::before { background-color: var(--color-claret-hover); }
 
-  .btn-claret .btn-label-hover {
-    color: var(--color-fg-body);
-  }
+  .btn-claret .btn-label-hover { color: var(--color-fg-body); }
 
   .btn-claret:active,
-  .btn-claret:active::before {
-    background-color: var(--color-claret-700);
-  }
+  .btn-claret:active::before { background-color: var(--color-claret-700); }
 
   /* Danger: the error colour as a fill, ink label */
   .btn-danger {
@@ -163,14 +150,10 @@
     color: var(--color-surface-0);
   }
 
-  .btn-danger::before {
-    background-color: var(--color-danger-hover);
-  }
+  .btn-danger::before { background-color: var(--color-danger-hover); }
 
   .btn-danger:active,
-  .btn-danger:active::before {
-    background-color: var(--color-danger-active);
-  }
+  .btn-danger:active::before { background-color: var(--color-danger-active); }
 
   /* Disabled: outlined buttons keep a line-ui outline with faint text; solid buttons become a flat grey */
   .btn:disabled {
@@ -188,17 +171,13 @@
   }
 
   /* Compact size: 45px tall, for the phone header and the drawer (same touch target as the full size) */
-  .btn-compact {
-    padding: 12px 16px;
-  }
+  .btn-compact { padding: 12px 16px; }
 
-  .btn:disabled::before {
-    display: none;
-  }
+  .btn:disabled::before { display: none; }
 
-  .btn:disabled .btn-label-hover {
-    display: none;
-  }
+  .btn:disabled .btn-label-hover { display: none; }
+
+
 
   /* HOVER EFFECTS */
 
@@ -226,9 +205,7 @@
     opacity: 1;
   }
 
-  .hover-shine {
-    position: relative;
-  }
+  .hover-shine { position: relative; }
 
   .hover-shine::after {
     content: "";
@@ -246,6 +223,8 @@
     transition: all var(--motion-slow) ease;
   }
 
+
+
   /* FORM FIELDS
    * Fill surface-2, border line-ui (3:1), hover gold-600, focus gold-400
    * plus the global focus ring, error border from the status colours. */
@@ -262,13 +241,9 @@
       box-shadow var(--motion-base) ease;
   }
 
-  .input-field::placeholder {
-    color: var(--color-fg-faint);
-  }
+  .input-field::placeholder { color: var(--color-fg-faint); }
 
-  .input-field:hover {
-    border-color: var(--color-gold-600);
-  }
+  .input-field:hover { border-color: var(--color-gold-600); }
 
   /* One border only: on focus the border itself turns gold and thickens to 2px (inset shadow),
    * and the global outline ring is switched off for fields so there is no second ring. */
@@ -312,17 +287,13 @@
   }
 
   /* the field icon turns gold with the field (kit: form icons, focus gold-400) */
-  .icon-wrapper:focus-within svg {
-    color: var(--color-gold-400);
-  }
+  .icon-wrapper:focus-within svg { color: var(--color-gold-400); }
 
-  .icon-wrapper svg:first-child {
-    left: 16px;
-  }
+  .icon-wrapper svg:first-child { left: 16px; }
 
-  .icon-wrapper svg:last-child {
-    right: 16px;
-  }
+  .icon-wrapper svg:last-child { right: 16px; }
+
+
 
   /* PRELOADER TEXT (ink on gold, softly pulsing) */
 
@@ -337,17 +308,19 @@
     animation: var(--animate-loading-text);
   }
 
+
+
   /* HEADER SCRIM (ink gradient behind the transparent header) */
 
-  .header-scrim {
-    background-image: var(--gradient-header-scrim);
-  }
+  .header-scrim { background-image: var(--gradient-header-scrim); }
+
+
 
   /* EVENT CAPTION (flat ink scrim at the foot of a photo) */
 
-  .caption-scrim {
-    background-image: var(--gradient-caption);
-  }
+  .caption-scrim { background-image: var(--gradient-caption); }
+
+
 
   /* INLINE LINK (inside a sentence: always underlined, colour alone is not enough) */
 
@@ -366,6 +339,8 @@
     text-decoration-thickness: 2px;
   }
 
+
+
   /* SKIP LINK (visible only when a keyboard user tabs to it) */
 
   .skip-link {
@@ -381,7 +356,6 @@
     transition: transform var(--motion-fast) ease;
   }
 
-  .skip-link:focus {
-    transform: translateY(0);
-  }
+  .skip-link:focus { transform: translateY(0); }
+
 }

@@ -20,11 +20,7 @@ export function AboutBadge({ className }: AboutBadgeProps) {
         aria-label="Since 1950. Fresh environment, quality food."
         className="relative size-28 sm:size-[13.3rem]"
       >
-        <svg
-          viewBox="0 0 133 133"
-          aria-hidden="true"
-          className="absolute inset-0 size-full animate-spin-15"
-        >
+        <svg viewBox="0 0 133 133" aria-hidden="true" className="absolute inset-0 size-full animate-spin-15">
           <defs>
             {/* top arc runs left to right over the top; bottom arc runs left to right under the bottom,
                 so both lines of text read upright */}
@@ -56,13 +52,7 @@ export function AboutBadge({ className }: AboutBadgeProps) {
         </svg>
 
         <svg viewBox="0 0 133 133" aria-hidden="true" className="absolute inset-0 size-full">
-          <circle
-            cx="66.5"
-            cy="66.5"
-            r="47"
-            className="fill-surface-0 stroke-gold-400"
-            strokeWidth="1"
-          />
+          <circle cx="66.5" cy="66.5" r="47" className="fill-surface-0 stroke-gold-400" strokeWidth="1" />
 
           <text
             x="66.5"

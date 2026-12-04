@@ -43,6 +43,10 @@ export const siteConfig = {
    */
   openingHours: { timeZone: "Europe/London", open: "08:00", close: "22:00" },
 
+  /** Prices are stored as plain numbers and shown with this currency (see src/lib/format.ts). */
+  currency: "GBP",
+  locale: "en-GB",
+
   hours: {
     topbar: "Daily : 8.00 am to 10.00 pm",
     navbar: "Open daily : 8.00 am - 10.00 pm",

@@ -30,7 +30,7 @@ export function Preloader() {
     <div
       aria-hidden="true"
       className={clsx(
-        "fixed inset-0 z-preloader grid place-content-center justify-items-center bg-gold-400 trans-base *:trans-fast print:hidden",
+        "fixed inset-0 z-preloader print:hidden grid place-content-center justify-items-center bg-gold-400 trans-base *:trans-fast",
         isLoaded && "translate-y-full delay-250 *:opacity-0",
       )}
     >

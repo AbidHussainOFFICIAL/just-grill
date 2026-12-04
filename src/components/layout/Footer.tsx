@@ -73,7 +73,12 @@ export function Footer() {
         <div>
           <p className="text-fg-muted">
             &copy; {credit.year} {siteConfig.name}. All Rights Reserved | Crafted by{" "}
-            <a href={credit.url} target="_blank" rel="noopener noreferrer" className="link-inline">
+            <a
+              href={credit.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-inline"
+            >
               {credit.name}
             </a>
           </p>

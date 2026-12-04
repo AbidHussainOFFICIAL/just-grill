@@ -46,7 +46,6 @@ Documented, not applied:
 - DM Sans loads as static 400, 500 and 600 files; the optional optical-size axis is not used.
 - The Urdu fallback (Noto Nastaliq Urdu) is a plan only and is not loaded.
 - The date field shows its value in uppercase, as the original did (a value, not a paragraph).
-
 ## 3. Spacing, radius and system tokens: checked
 
 Verified by script: 120 of the 133 snapped classes in the kit's touchpoint map are in the code; the other 13 are
@@ -140,3 +139,15 @@ matches its photo, and the ornament under section labels restored (hero and spec
 
 The seal's position bug is fixed, the three photo-heavy sections are compact on phones, Our Story and Special Dish are tuned for
 tablets, a responsive checker (`npm run check:responsive`) was added, and the class checker ignores strings that are not classes.
+
+## 8. Delicious Menu and The Kitchen Team (new work)
+
+Research and decisions are in `docs/menu-chefs.md`. Built: dishes renamed to match their photos, prices in pounds through one
+formatter, price on the name's row without leader lines, V, VG and GF tags with a key and an allergy note, larger phone
+thumbnails, a sideways-scrolling tab row on phones, chef initials panels, distinct bios, and signature dishes linked both ways
+(a "Chef's pick" badge on the menu, and a link that opens the dish).
+
+### Menu: first look in a browser
+
+The key under the menu showed each tag letter (V, VG, GF) above its words: a span in running text is a block in the base style. It is
+inline now. The whole project was scanned for the same mistake; no other case was found.

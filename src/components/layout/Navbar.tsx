@@ -69,13 +69,13 @@ export function Navbar({ isOpen, onClose, onNavigate, closeButtonRef }: NavbarPr
                 onClick={onNavigate}
                 aria-current={isActive ? "location" : undefined}
                 className={clsx(
-                  "group/link hover-underline max-w-none py-4 t-label after:hidden xl:after:block",
+                  "group/link hover-underline t-label max-w-none py-4 after:hidden xl:after:block",
                   isActive && "xl:after:[transform:scaleX(1)] xl:after:opacity-100",
                 )}
               >
                 <span
                   className={clsx(
-                    "absolute top-1/2 left-0 size-2 [transform:translateY(-50%)_rotate(45deg)] border border-gold-400 opacity-0 trans-fast group-hover/link:opacity-100 group-focus-visible/link:opacity-100 xl:hidden",
+                    "absolute top-1/2 left-0 size-2 border border-gold-400 opacity-0 trans-fast [transform:translateY(-50%)_rotate(45deg)] group-hover/link:opacity-100 group-focus-visible/link:opacity-100 xl:hidden",
                     isActive && "opacity-100",
                   )}
                 />
@@ -95,7 +95,7 @@ export function Navbar({ isOpen, onClose, onNavigate, closeButtonRef }: NavbarPr
       </ul>
 
       <div className="mb-8 text-center xl:hidden">
-        <p className="mb-4 t-heading text-fg-strong">Visit Us</p>
+        <p className="t-heading mb-4 text-fg-strong">Visit Us</p>
 
         <address className="text-fg-muted">
           {address.lines[0]} <br />
@@ -115,11 +115,11 @@ export function Navbar({ isOpen, onClose, onNavigate, closeButtonRef }: NavbarPr
 
         <Separator className="mx-auto my-8" />
 
-        <p className="mb-3 t-label">Booking Request</p>
+        <p className="t-label mb-3">Booking Request</p>
 
         <a
           href={phones.booking.href}
-          className="hover-underline mx-auto t-figure text-gold-400 after:-bottom-inline-xs"
+          className="hover-underline t-figure mx-auto text-gold-400 after:-bottom-inline-xs"
         >
           {phones.booking.label}
         </a>
@@ -139,7 +139,7 @@ export function Navbar({ isOpen, onClose, onNavigate, closeButtonRef }: NavbarPr
         <a
           href={phones.booking.href}
           onClick={onNavigate}
-          className="flex items-center justify-center gap-inline-sm border-2 border-line-ui px-4 py-3 t-label text-fg-body trans-fast hover:border-gold-400 hover:text-gold-400 focus-visible:border-gold-400 focus-visible:text-gold-400"
+          className="t-label flex items-center justify-center gap-inline-sm border-2 border-line-ui px-4 py-3 text-fg-body trans-fast hover:border-gold-400 hover:text-gold-400 focus-visible:border-gold-400 focus-visible:text-gold-400"
         >
           <Icon name="phone" size={16} />
           Call

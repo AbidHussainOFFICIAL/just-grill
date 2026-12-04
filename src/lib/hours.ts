@@ -43,8 +43,7 @@ export function getOpenStatus(hours: OpeningHours, now: Date = new Date()): Open
   const close = toMinutes(hours.close);
 
   // A closing time earlier than the opening time means "after midnight".
-  const isOpen =
-    open <= close ? current >= open && current < close : current >= open || current < close;
+  const isOpen = open <= close ? current >= open && current < close : current >= open || current < close;
 
   const state = isOpen ? "Open now" : "Closed";
   const detail = isOpen ? `until ${formatTime(hours.close)}` : `opens ${formatTime(hours.open)}`;

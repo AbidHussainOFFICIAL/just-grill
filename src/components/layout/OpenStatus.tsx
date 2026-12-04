@@ -28,10 +28,7 @@ export function OpenStatus({ className, alwaysShowDetail = false }: OpenStatusPr
       <span aria-hidden="true" className="hidden h-4 w-px bg-line-subtle lg:block" />
       <span
         aria-hidden="true"
-        className={clsx(
-          "size-2 rounded-circle",
-          shown.isOpen ? "bg-success-solid" : "bg-warning-solid",
-        )}
+        className={clsx("size-2 rounded-circle", shown.isOpen ? "bg-success-solid" : "bg-warning-solid")}
       />
       <span className="t-small whitespace-nowrap">
         {shown.state}

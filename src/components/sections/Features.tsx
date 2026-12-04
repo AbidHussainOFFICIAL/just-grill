@@ -8,7 +8,7 @@ export function Features() {
       <div className="container-x">
         <p className="section-subtitle">Why Choose Us</p>
 
-        <h2 className="mb-10 t-heading">Our Strength</h2>
+        <h2 className="t-heading mb-10">Our Strength</h2>
 
         <ul className="grid gap-10 md:grid-cols-[1fr_1fr] xl:grid-cols-[repeat(4,1fr)]">
           {features.map((feature) => (
@@ -19,7 +19,7 @@ export function Features() {
                   <Icon name={feature.icon} size={48} />
                 </div>
 
-                <h3 className="my-5 t-item-title">{feature.title}</h3>
+                <h3 className="t-item-title my-5">{feature.title}</h3>
 
                 <p className="t-small text-fg-muted">{feature.text}</p>
               </div>

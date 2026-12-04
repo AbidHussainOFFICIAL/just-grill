@@ -14,7 +14,7 @@ export function Separator({ className }: SeparatorProps) {
   return (
     <div
       aria-hidden="true"
-      className={clsx("size-2 [transform:rotate(45deg)] border border-gold-400", className)}
+      className={clsx("size-2 border border-gold-400 [transform:rotate(45deg)]", className)}
     />
   );
 }
