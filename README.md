@@ -34,7 +34,7 @@ src/
     sections/       Hero, Service, About(+Banner, Badge), SpecialDish, Menu (with category tabs), Chefs, Testimonial,
                     Reservation(+Form), Features, Events
   data/             all site content (contact details, menu, events, nav, ...)
-  hooks/            header scroll, hero slider (autoplay, pause, reduced motion), parallax, scroll position, active nav section, open status
+  hooks/            header scroll, slider (autoplay, pause, reduced motion; used by the hero and the reviews), swipe, parallax, scroll position, active nav section, open status
   lib/              form validation, date helper, opening-hours logic, menu category selection, demo request helper
 docs/brand-kit/     the four brand kit pages (colour, typography, spacing and radius, iconography)
 docs/design-tokens.json   every token in one file (generated, do not edit)
@@ -50,16 +50,16 @@ The four kit pages in `docs/brand-kit/` are the specification; this section maps
 
 ### Colour (`--color-*`)
 
-| Use | Tokens | Utility examples |
-|---|---|---|
-| Surfaces | `surface-0` ink (sections, footer, drawer), `surface-1` base (page), `surface-2` raised (inputs, solid header), `surface-3` hover and disabled, `surface-4` pressed | `bg-surface-0` |
-| Lines | `line-subtle` (dividers), `line-ui` (input borders, 3:1) | `border-line-subtle` |
-| Text | `fg-strong` (headings), `fg-body`, `fg-muted`, `fg-faint` (placeholders, old prices) | `text-fg-muted` |
-| Brand | `gold-50` to `gold-950` (gold-400 is the brand gold) | `text-gold-400`, `hover:bg-gold-300` |
-| Secondary | `claret-50` to `claret-950` (fills and tags only, up to 2% of a page) | `bg-claret-600` |
-| Status | `success`, `warning`, `error`, `info`, each `-tint`, `-border`, `-solid`, `-text` | `bg-error-tint text-error-text` |
-| Light colourway | `paper`, `ink`, `warm-50` to `warm-950` (print, menus, profile) | |
-| Scrims | `scrim-light`, `scrim-default`, `scrim-heavy` (ink at 40, 60, 80%) | `bg-scrim-heavy` |
+| Use             | Tokens                                                                                                                                                              | Utility examples                     |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Surfaces        | `surface-0` ink (sections, footer, drawer), `surface-1` base (page), `surface-2` raised (inputs, solid header), `surface-3` hover and disabled, `surface-4` pressed | `bg-surface-0`                       |
+| Lines           | `line-subtle` (dividers), `line-ui` (input borders, 3:1)                                                                                                            | `border-line-subtle`                 |
+| Text            | `fg-strong` (headings), `fg-body`, `fg-muted`, `fg-faint` (placeholders, old prices)                                                                                | `text-fg-muted`                      |
+| Brand           | `gold-50` to `gold-950` (gold-400 is the brand gold)                                                                                                                | `text-gold-400`, `hover:bg-gold-300` |
+| Secondary       | `claret-50` to `claret-950` (fills and tags only, up to 2% of a page)                                                                                               | `bg-claret-600`                      |
+| Status          | `success`, `warning`, `error`, `info`, each `-tint`, `-border`, `-solid`, `-text`                                                                                   | `bg-error-tint text-error-text`      |
+| Light colourway | `paper`, `ink`, `warm-50` to `warm-950` (print, menus, profile)                                                                                                     |                                      |
+| Scrims          | `scrim-light`, `scrim-default`, `scrim-heavy` (ink at 40, 60, 80%)                                                                                                  | `bg-scrim-heavy`                     |
 
 Old token names were replaced: `smoky-black-*` and `eerie-black-*` became the surfaces, `quick-silver` became
 `fg-muted`, `davys-grey` became `fg-faint`, `white-a10/a20` became `line-ui` and `line-subtle`.
@@ -70,19 +70,19 @@ Old token names were replaced: `smoky-black-*` and `eerie-black-*` became the su
 - Ten fluid size tokens `--text-xs` to `--text-6xl` (375px to 1440px, rem plus vw).
 - Eleven roles, applied as classes. Colour is set separately.
 
-| Role | Face | Used for |
-|---|---|---|
-| `t-display` | Forum | Hero headline |
-| `t-heading` | Forum | Section titles |
-| `t-subheading` | Forum | Testimonial quote |
-| `t-card-title` | Forum | Service titles, newsletter title |
-| `t-item-title` | Forum | Menu names and prices, feature and event titles |
-| `t-figure` | DM Sans 500 | Phone numbers, special price |
-| `t-lead` | DM Sans | Sub-lines under headlines |
-| `t-body` | DM Sans | Paragraphs (the page default: line height 1.65, +0.01em) |
-| `t-small` | DM Sans | Card text, top bar |
-| `t-label` | DM Sans 600 | Navigation, buttons, tags, dates (uppercase, tracking `--ls`) |
-| `t-overline` | DM Sans 600 | Section subtitles (uppercase, wide tracking) |
+| Role           | Face        | Used for                                                      |
+| -------------- | ----------- | ------------------------------------------------------------- |
+| `t-display`    | Forum       | Hero headline                                                 |
+| `t-heading`    | Forum       | Section titles                                                |
+| `t-subheading` | Forum       | Testimonial quote                                             |
+| `t-card-title` | Forum       | Service titles, newsletter title                              |
+| `t-item-title` | Forum       | Menu names and prices, feature and event titles               |
+| `t-figure`     | DM Sans 500 | Phone numbers, special price                                  |
+| `t-lead`       | DM Sans     | Sub-lines under headlines                                     |
+| `t-body`       | DM Sans     | Paragraphs (the page default: line height 1.65, +0.01em)      |
+| `t-small`      | DM Sans     | Card text, top bar                                            |
+| `t-label`      | DM Sans 600 | Navigation, buttons, tags, dates (uppercase, tracking `--ls`) |
+| `t-overline`   | DM Sans 600 | Section subtitles (uppercase, wide tracking)                  |
 
 Forum is confined to the first five roles and never used below about 18px. Inline links inside a sentence use
 `.link-inline` (gold-400, 500, underlined, hover gold-300). Menu prices are Forum (`t-item-title`); the special-dish
@@ -119,12 +119,12 @@ alone: status icons always come with words.
 
 ### Button states
 
-| Variant (`variant=`) | Default | Hover | Pressed | Disabled |
-|---|---|---|---|---|
-| outlined (default) | gold-400 outline and label | gold-400 circle fills in, ink label | gold-500 fill | line-ui outline, faint label |
-| `secondary` (solid gold) | gold-400, ink label (11.7:1) | ink circle sweeps in, gold outline stays, ivory label (the original look) | surface-2 | flat surface-3, faint label |
-| `claret` | claret-600, ivory label (6.1:1) | claret-hover (5.0:1) | claret-700 (8.5:1) | flat surface-3 |
-| `danger` | error-solid, ink label (5.0:1) | danger-hover (6.1:1) | danger-active (4.5:1) | flat surface-3 |
+| Variant (`variant=`)     | Default                         | Hover                                                                     | Pressed               | Disabled                     |
+| ------------------------ | ------------------------------- | ------------------------------------------------------------------------- | --------------------- | ---------------------------- |
+| outlined (default)       | gold-400 outline and label      | gold-400 circle fills in, ink label                                       | gold-500 fill         | line-ui outline, faint label |
+| `secondary` (solid gold) | gold-400, ink label (11.7:1)    | ink circle sweeps in, gold outline stays, ivory label (the original look) | surface-2             | flat surface-3, faint label  |
+| `claret`                 | claret-600, ivory label (6.1:1) | claret-hover (5.0:1)                                                      | claret-700 (8.5:1)    | flat surface-3               |
+| `danger`                 | error-solid, ink label (5.0:1)  | danger-hover (6.1:1)                                                      | danger-active (4.5:1) | flat surface-3               |
 
 Focus ring on every control: 2px gold-300, 2px offset. Text fields are the exception: the border itself turns gold and
 thickens to 2px (no second ring). Status messages (`FormStatus`) come in four tones
@@ -219,6 +219,25 @@ and (under 1024px) tap targets smaller than 24px. It also saves a full-page scre
 
 Layout rules in use: phones (under 575px), tablets (575 to 991px) and desktops are designed separately. On phones the three
 big photo sections (Flavors For Royalty, Our Chefs, and the Our Story images) are compact, so scrolling stays short.
+
+## Guest reviews and the booking form
+
+Research and decisions are in `docs/reviews-booking.md`. In short:
+
+- **Guest reviews:** three short quotes that rotate every 9 seconds (`src/data/testimonial.ts`), each with a first name and initial,
+  a source, a star rating and, when you add `href`, a link to the original review. Same controls as the hero: pause and play, one
+  progress line per review, swipe on phones, no autoplay with "reduce motion". The background is a dark food photo, not faces,
+  so the text always reads. **The reviews are placeholders: replace them with real, permitted reviews before launch** (UK law now
+  bans invented or misleading reviews).
+- **Booking form:** a visible label above every field, an optional email, "allergies or special requests", guests from 1 to 12
+  (more: call us), and times only in the lunch and dinner service windows (`serviceWindows` in `src/data/site.ts`; last seating
+  30 minutes before closing). Today's date and "at least an hour from now" are judged at the restaurant's time. Each field shows
+  its own error. A hidden field catches spam bots. The booking policy lines (`reservationNotes` in `src/data/reservation.ts`) are
+  placeholders. The date box shows the date in the visitor's own device format.
+- **Still a demo:** the form checks everything but sends nothing. A form cannot see real availability, so before launch connect it
+  to a booking system (OpenTable, Resy, SevenRooms and similar) or to your email and phone process.
+- **One phone number:** `phones` in `src/data/site.ts` is one placeholder UK number used everywhere (top bar, story, booking
+  panel, menu, footer). The Contact Us hours are built from the same service windows as the booking times.
 
 ## Forms (demo)
 

@@ -12,17 +12,13 @@ const initialsOf = (name: string) =>
 
 export function Chefs() {
   return (
-    <section
-      id="chefs"
-      className="section bg-surface-0 text-center"
-      aria-labelledby="chefs-label"
-    >
+    <section id="chefs" className="section bg-surface-0 text-center" aria-labelledby="chefs-label">
       <div className="container-x sm:mx-auto sm:max-w-phone md:max-w-tablet lg:max-w-none xl:max-w-page">
         <p className="section-subtitle" id="chefs-label">
           The Kitchen Team
         </p>
 
-        <h2 className="t-heading mb-4">Our Master Chefs</h2>
+        <h2 className="mb-4 t-heading">Our Master Chefs</h2>
 
         <p className="mb-10 sm:mx-auto sm:max-w-measure xl:mb-18">
           The kitchen is small on purpose: three cooks, one open fire and a short menu that follows
@@ -54,25 +50,29 @@ export function Chefs() {
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="relative grid size-full place-items-center bg-surface-2 trans-base before:absolute before:inset-0 before:bg-[url('/images/img-pattern.svg')] before:opacity-[0.12] after:pointer-events-none after:absolute after:inset-2 after:border after:border-gold-400/30 group-hover:scale-105 md:after:inset-3"
+                        className="relative grid size-full place-items-center bg-surface-2 trans-base group-hover:scale-105 before:absolute before:inset-0 before:bg-[url('/images/img-pattern.svg')] before:opacity-[0.12] after:pointer-events-none after:absolute after:inset-2 after:border after:border-gold-400/30 md:after:inset-3"
                       >
-                        <span className="t-display relative text-gold-400">{initialsOf(chef.name)}</span>
+                        <span className="relative t-display text-gold-400">
+                          {initialsOf(chef.name)}
+                        </span>
                       </div>
                     )}
                   </figure>
 
                   {/* One block for all the text, so on phones it sits in the second column beside the portrait. */}
                   <div>
-                    <p className="t-label mb-2 text-gold-400 [--ls:var(--tracking-link)]">{chef.role}</p>
+                    <p className="mb-2 t-label text-gold-400 [--ls:var(--tracking-link)]">
+                      {chef.role}
+                    </p>
 
-                    <h3 className="t-card-title mb-2">{chef.name}</h3>
+                    <h3 className="mb-2 t-card-title">{chef.name}</h3>
 
-                    <p className="t-small mb-3 text-fg-muted">{chef.background}</p>
+                    <p className="mb-3 t-small text-fg-muted">{chef.background}</p>
 
-                    <p className="t-small mb-4 max-w-measure text-fg-body md:mx-auto">{chef.bio}</p>
+                    <p className="mb-4 max-w-measure t-small text-fg-body md:mx-auto">{chef.bio}</p>
 
                     {signature && (
-                      <p className="t-small flex items-center justify-start gap-inline-sm md:justify-center">
+                      <p className="flex items-center justify-start gap-inline-sm t-small md:justify-center">
                         <Icon name="utensils" size={16} className="shrink-0 text-gold-400" />
                         <span>
                           <span className="inline text-fg-muted">Signature:</span>{" "}

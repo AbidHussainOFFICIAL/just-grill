@@ -79,3 +79,15 @@ export interface SelectOption {
   value: string;
   label: string;
 }
+
+export interface TestimonialItem {
+  id: number;
+  quote: string;
+  /** First name and last initial, as the guest signs it */
+  name: string;
+  /** Where the review was left, for example "Google review" */
+  source: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  /** Link to the original review. The source is a link when this is set. */
+  href?: string;
+}

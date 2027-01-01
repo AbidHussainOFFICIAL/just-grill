@@ -74,7 +74,8 @@ export const menuItems: MenuItem[] = [
     price: 12,
     category: "appetizers",
     diet: ["GF"],
-    description: "King prawns with peas, rocket and steamed rice, finished with lemon and olive oil.",
+    description:
+      "King prawns with peas, rocket and steamed rice, finished with lemon and olive oil.",
     image: "/images/menu-6.png",
   },
   {

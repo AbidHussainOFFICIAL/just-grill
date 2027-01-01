@@ -46,6 +46,7 @@ Documented, not applied:
 - DM Sans loads as static 400, 500 and 600 files; the optional optical-size axis is not used.
 - The Urdu fallback (Noto Nastaliq Urdu) is a plan only and is not loaded.
 - The date field shows its value in uppercase, as the original did (a value, not a paragraph).
+
 ## 3. Spacing, radius and system tokens: checked
 
 Verified by script: 120 of the 133 snapped classes in the kit's touchpoint map are in the code; the other 13 are
@@ -151,3 +152,16 @@ thumbnails, a sideways-scrolling tab row on phones, chef initials panels, distin
 
 The key under the menu showed each tag letter (V, VG, GF) above its words: a span in running text is a block in the base style. It is
 inline now. The whole project was scanned for the same mistake; no other case was found.
+
+## 9. Guest reviews and the booking form (new work)
+
+Research and decisions are in `docs/reviews-booking.md`. Built: rotating reviews with source and rating on a dark food photo,
+shared slider controls and swipe (the hero uses them too), a booking form with visible labels, an optional email, guests 1 to 12,
+service-window times judged at the restaurant's time, inline errors and a spam trap, one phone number everywhere, and Contact Us
+hours built from the same service windows.
+
+### Booking form: first look in a browser
+
+The spam trap is clipped to one pixel inside the page (it used to sit 9999px off to the left, which the responsive check rightly
+reported); the phone number no longer breaks across two lines; the date field has room for "mm/dd/yyyy"; and on phones the guests
+and time fields drop their left icon so "2 guests" and the chosen time fit.

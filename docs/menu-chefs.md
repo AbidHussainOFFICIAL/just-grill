@@ -12,14 +12,14 @@
 
 ## Decisions (made with the owner)
 
-| Question | Decision |
-|---|---|
-| Dish names | Renamed to match their photos (the old names showed other cuisines) |
-| Currency | Pounds (the restaurant is in London); prices are stored as numbers and formatted once |
-| Price line | No leader lines; the price is right-aligned on the name's row |
+| Question                        | Decision                                                                                           |
+| ------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Dish names                      | Renamed to match their photos (the old names showed other cuisines)                                |
+| Currency                        | Pounds (the restaurant is in London); prices are stored as numbers and formatted once              |
+| Price line                      | No leader lines; the price is right-aligned on the name's row                                      |
 | Dietary and allergy information | V, VG and GF tags on each dish, a key, and an allergy note replacing the unclear winter-hours line |
-| Chef placeholders | Initials in the display font on a dark panel with a thin gold frame |
-| Signature dishes | Each chef's signature is a real menu dish, marked "Chef's pick" and linked both ways |
+| Chef placeholders               | Initials in the display font on a dark panel with a thin gold frame                                |
+| Signature dishes                | Each chef's signature is a real menu dish, marked "Chef's pick" and linked both ways               |
 
 ## What changed
 

@@ -2,11 +2,13 @@
 
 import clsx from "clsx";
 import Image from "next/image";
-import { useRef, type CSSProperties, type PointerEvent } from "react";
+import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { SlideControls } from "@/components/ui/SlideControls";
 import { heroSlides } from "@/data/hero";
 import { HERO_INTERVAL_MS, useHeroSlider } from "@/hooks/useHeroSlider";
+import { useSwipe } from "@/hooks/useSwipe";
 
 // Diamond-shaped arrow buttons (44 x 44 touch target), shown from 768px up.
 const sliderButton =
@@ -16,39 +18,18 @@ const sliderButton =
 // so the animation's end state replaces the starting offset instead of adding to it.
 const reveal = "opacity-0 [transform:translateY(20px)]";
 
-// How far a finger must travel sideways to change the slide.
-const SWIPE_DISTANCE = 50;
-
 const durationStyle: CSSProperties = { animationDuration: `${HERO_INTERVAL_MS}ms` };
 
 export function Hero() {
   const slider = useHeroSlider(heroSlides.length);
   const { current, hasAdvanced, canAutoplay, isRunning, userPaused } = slider;
-  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const total = heroSlides.length;
+  const swipe = useSwipe(slider.next, slider.prev);
 
   // Pointer over the controls pauses autoplay; keyboard focus anywhere in the hero does too.
   const hoverPause = {
     onMouseEnter: () => slider.setHoverPaused(true),
     onMouseLeave: () => slider.setHoverPaused(false),
-  };
-
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch") swipeStart.current = { x: event.clientX, y: event.clientY };
-  };
-
-  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    const start = swipeStart.current;
-    swipeStart.current = null;
-    if (!start) return;
-
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-
-    if (Math.abs(dx) >= SWIPE_DISTANCE && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (dx < 0) slider.next();
-      else slider.prev();
-    }
   };
 
   return (
@@ -69,11 +50,7 @@ export function Hero() {
       <div
         aria-live={isRunning ? "off" : "polite"}
         className="absolute inset-0 touch-pan-y"
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        onPointerCancel={() => {
-          swipeStart.current = null;
-        }}
+        {...swipe}
       >
         {heroSlides.map((slide, index) => {
           const isActive = index === current;
@@ -126,7 +103,7 @@ export function Hero() {
                 {slide.titleLines[1]}
               </Heading>
 
-              <p className={clsx("t-lead mt-3 mb-10", reveal, isActive && "animate-reveal-3")}>
+              <p className={clsx("mt-3 mb-10 t-lead", reveal, isActive && "animate-reveal-3")}>
                 {slide.text}
               </p>
 
@@ -164,51 +141,19 @@ export function Hero() {
       {/* Bottom row: the pause button and one progress line per slide (left on phones, centred
           from 575px). The Book A Table badge sits to the right of it. */}
       <div className="absolute inset-x-0 bottom-0 z-raised px-4 pb-6 text-left sm:px-8 sm:pb-8 xl:px-12 xl:pb-12">
-        <div className="flex items-center justify-start sm:justify-center" {...hoverPause}>
-          {canAutoplay && (
-            <button
-              type="button"
-              onClick={slider.toggleAutoplay}
-              aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
-              className="grid size-11 place-items-center text-fg-body trans-fast hover:text-gold-400 focus-visible:text-gold-400"
-            >
-              <Icon name={userPaused ? "play" : "pause"} size={16} />
-            </button>
-          )}
-
-          <div role="group" aria-label="Choose a slide" className="flex">
-            {heroSlides.map((slide, index) => {
-              const state = index === current ? "active" : index < current ? "done" : "todo";
-
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => slider.goTo(index)}
-                  aria-label={`Show slide ${index + 1} of ${total}`}
-                  aria-current={state === "active" ? "true" : undefined}
-                  className="grid h-11 w-10 items-center"
-                >
-                  <span className="relative mx-1 block h-0.5 overflow-hidden bg-fg-strong/30">
-                    <span
-                      style={state === "active" && canAutoplay ? durationStyle : undefined}
-                      onAnimationEnd={state === "active" ? slider.onProgressEnd : undefined}
-                      className={clsx(
-                        "absolute inset-0 origin-left bg-gold-400",
-                        state === "todo" && "[transform:scaleX(0)]",
-                        state === "done" && "[transform:scaleX(1)]",
-                        state === "active" &&
-                          (canAutoplay
-                            ? clsx("animate-hero-progress", !isRunning && "[animation-play-state:paused]")
-                            : "[transform:scaleX(1)]"),
-                      )}
-                    />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <SlideControls
+          count={total}
+          current={current}
+          canAutoplay={canAutoplay}
+          isRunning={isRunning}
+          userPaused={userPaused}
+          durationMs={HERO_INTERVAL_MS}
+          onSelect={slider.goTo}
+          onToggle={slider.toggleAutoplay}
+          onProgressEnd={slider.onProgressEnd}
+          onHoverChange={slider.setHoverPaused}
+          className="justify-start sm:justify-center"
+        />
       </div>
 
       {/* Book a table: a quiet 80px square on phones (no spinning outline, smaller label), the full

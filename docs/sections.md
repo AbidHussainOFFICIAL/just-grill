@@ -12,14 +12,14 @@
 
 ## Decisions (made with the owner)
 
-| Question | Decision |
-|---|---|
-| Story copy | Realistic placeholder: opened in 1950, family-run, wood fire, with a quote from the executive chef |
-| Story button | Meet Our Chefs (the story is about people, and the Chefs section follows) |
-| Category cards | Menu tabs (All, Breakfast, Appetizers, Main Courses, Drinks); each card opens its own tab |
-| Category hours | Shown under each card title |
-| Special dish price | One price with a "Chef's Special" label (the old struck-through price implied a discount nobody had defined) |
-| Special dish button | Reserve A Table (the hero already points to the menu) |
+| Question            | Decision                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Story copy          | Realistic placeholder: opened in 1950, family-run, wood fire, with a quote from the executive chef           |
+| Story button        | Meet Our Chefs (the story is about people, and the Chefs section follows)                                    |
+| Category cards      | Menu tabs (All, Breakfast, Appetizers, Main Courses, Drinks); each card opens its own tab                    |
+| Category hours      | Shown under each card title                                                                                  |
+| Special dish price  | One price with a "Chef's Special" label (the old struck-through price implied a discount nobody had defined) |
+| Special dish button | Reserve A Table (the hero already points to the menu)                                                        |
 
 ## What was fixed or added
 

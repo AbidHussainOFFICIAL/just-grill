@@ -57,7 +57,7 @@ export function FormStatus({ state, className }: FormStatusProps) {
     <p
       role={tone.role}
       className={clsx(
-        "t-small flex items-start gap-3 border px-3 py-2 text-left",
+        "flex items-start gap-3 border px-3 py-2 text-left t-small",
         tone.box,
         className,
       )}

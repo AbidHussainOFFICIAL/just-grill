@@ -2,6 +2,20 @@
  * Central place for site-wide content. Values are still the template's dummy
  * data; replace them here and every section updates.
  */
+import { formatTime } from "@/lib/hours";
+
+/** One placeholder number (a fictional UK range) used everywhere on the site. Replace it with the real one. */
+const phone = { label: "+44 20 7946 0123", href: "tel:+442079460123" } as const;
+
+/** When lunch and dinner are served. The booking form's times and the Contact Us hours are both built from these. */
+const serviceWindows = {
+  lunch: { open: "11:00", close: "14:30" },
+  dinner: { open: "17:00", close: "22:00" },
+} as const;
+
+const range = (window: { open: string; close: string }) =>
+  `${formatTime(window.open)} – ${formatTime(window.close)}`;
+
 export const siteConfig = {
   name: "Grilli",
   /**
@@ -26,11 +40,10 @@ export const siteConfig = {
     lines: ["Restaurant St, Delicious City,", "London 9578, UK"] as const,
   },
 
-  phones: {
-    topbar: { label: "+1 123 456 7890", href: "tel:+11234567890" },
-    booking: { label: "+88-123-123456", href: "tel:+88123123456" },
-    story: { label: "+80 (400) 123 4567", href: "tel:+804001234567" },
-  },
+  /** One number everywhere: the top bar, the story, the booking panel, the menu and the footer. */
+  phones: { topbar: phone, booking: phone, story: phone },
+
+  serviceWindows,
 
   emails: {
     booking: { label: "booking@grilli.com", href: "mailto:booking@grilli.com" },
@@ -51,8 +64,8 @@ export const siteConfig = {
     topbar: "Daily : 8.00 am to 10.00 pm",
     navbar: "Open daily : 8.00 am - 10.00 pm",
     footer: "Open : 08:00 am - 10:00 pm",
-    lunch: { days: "Monday to Sunday", time: "11.00 am - 2.30pm" },
-    dinner: { days: "Monday to Sunday", time: "05.00 pm - 10.00pm" },
+    lunch: { days: "Monday to Sunday", time: range(serviceWindows.lunch) },
+    dinner: { days: "Monday to Sunday", time: range(serviceWindows.dinner) },
   },
 
   credit: {

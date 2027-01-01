@@ -138,13 +138,13 @@ export function Menu() {
       <div className="container-x">
         <p className="section-subtitle text-center">Special Selection</p>
 
-        <h2 className="t-heading mb-6 text-center">Delicious Menu</h2>
+        <h2 className="mb-6 text-center t-heading">Delicious Menu</h2>
 
         {/* Phones: one row that scrolls sideways (the next tab peeks in). From 575px: centred, wrapping. */}
         <div
           role="tablist"
           aria-label="Menu categories"
-          className="relative mb-8 flex flex-nowrap gap-x-6 overflow-x-auto px-1 [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:gap-x-10 sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+          className="relative mb-8 flex [scrollbar-width:none] flex-nowrap gap-x-6 overflow-x-auto px-1 sm:flex-wrap sm:justify-center sm:gap-x-10 sm:overflow-visible [&::-webkit-scrollbar]:hidden"
           onKeyDown={onTabKeyDown}
         >
           {menuTabs.map((tab) => {
@@ -161,8 +161,10 @@ export function Menu() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setCategory(tab.slug)}
                 className={clsx(
-                  "hover-underline t-label shrink-0 px-1 py-4 whitespace-nowrap trans-fast hover:text-gold-400 focus-visible:text-gold-400",
-                  isSelected ? "text-gold-400 after:[transform:scaleX(1)] after:opacity-100" : "text-fg-body",
+                  "hover-underline shrink-0 px-1 py-4 t-label whitespace-nowrap trans-fast hover:text-gold-400 focus-visible:text-gold-400",
+                  isSelected
+                    ? "text-gold-400 after:[transform:scaleX(1)] after:opacity-100"
+                    : "text-fg-body",
                 )}
               >
                 {tab.label}
@@ -186,7 +188,7 @@ export function Menu() {
                   key={`${category}-${item.id}`}
                   id={`menu-item-${item.id}`}
                   style={{ animationDelay: `${index * 60}ms` }}
-                  className="animate-menu-in opacity-0 [transform:translateY(20px)]"
+                  className="[transform:translateY(20px)] animate-menu-in opacity-0"
                 >
                   <div className="group flex items-start gap-4 sm:gap-5">
                     <figure
@@ -219,25 +221,25 @@ export function Menu() {
                           </h3>
 
                           {item.badge && (
-                            <span className="t-label bg-gold-400 px-3 py-0.5 text-surface-0">
+                            <span className="bg-gold-400 px-3 py-0.5 t-label text-surface-0">
                               {item.badge}
                             </span>
                           )}
 
                           {pickedBy && (
-                            <span className="t-label border border-gold-400 px-3 py-0.5 text-gold-400">
+                            <span className="border border-gold-400 px-3 py-0.5 t-label text-gold-400">
                               Chef&apos;s pick
                               <span className="sr-only"> chosen by {pickedBy}</span>
                             </span>
                           )}
                         </div>
 
-                        <span className="t-item-title shrink-0 text-gold-400 tabular-nums">
+                        <span className="shrink-0 t-item-title text-gold-400 tabular-nums">
                           {formatPrice(item.price)}
                         </span>
                       </div>
 
-                      <p className="t-small mt-2 text-fg-muted">{item.description}</p>
+                      <p className="mt-2 t-small text-fg-muted">{item.description}</p>
 
                       {item.diet && (
                         <ul aria-label="Dietary information" className="mt-3 flex gap-2">
@@ -256,7 +258,7 @@ export function Menu() {
 
         {/* Key to the tags, and the allergy note. */}
         <div className="mx-auto max-w-measure text-center">
-          <ul className="t-small mb-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-fg-muted">
+          <ul className="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-1 t-small text-fg-muted">
             {(Object.keys(dietLabels) as DietTag[]).map((tag) => (
               <li key={tag}>
                 <span className="inline font-semibold text-fg-body">{tag}</span> {dietLabels[tag]}

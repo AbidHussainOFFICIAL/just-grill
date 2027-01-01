@@ -20,6 +20,7 @@ import {
   Phone,
   Play,
   Salad,
+  Star,
   TriangleAlert,
   User,
   Utensils,
@@ -58,6 +59,7 @@ const icons = {
   info: Info,
   // category
   salad: Salad,
+  star: Star,
   armchair: Armchair,
   "chef-hat": ChefHat,
   "party-popper": PartyPopper,
