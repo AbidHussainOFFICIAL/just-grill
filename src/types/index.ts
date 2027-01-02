@@ -46,13 +46,16 @@ export interface MenuItem {
 
 export interface EventItem {
   id: number;
-  subtitle: string;
   title: string;
+  description: string;
+  /** When it happens, as the visitor reads it: "Every Thursday · 7:00 pm" */
+  schedule: string;
+  /** For example "£35 per person" */
+  price?: string;
   image: string;
-  /** ISO date used for the <time> element */
-  datetime: string;
-  /** Text shown to the visitor */
-  displayDate: string;
+  imageAlt: string;
+  /** One-off events only: the last day the event is shown (YYYY-MM-DD). Leave it out for regular nights. */
+  endsOn?: string;
 }
 
 export interface FeatureItem {
@@ -60,6 +63,11 @@ export interface FeatureItem {
   title: string;
   text: string;
   icon: IconName;
+  /** Where the proof is: a section of the page, an email or an outside page */
+  href: string;
+  linkLabel: string;
+  /** Outside pages open in a new tab */
+  external?: boolean;
 }
 
 export interface ChefItem {

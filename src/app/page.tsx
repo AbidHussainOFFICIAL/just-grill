@@ -9,6 +9,9 @@ import { Service } from "@/components/sections/Service";
 import { SpecialDish } from "@/components/sections/SpecialDish";
 import { Testimonial } from "@/components/sections/Testimonial";
 
+/** Rebuild the page once a day, so one-off events (Events.tsx) disappear after their last day. */
+export const revalidate = 86400;
+
 export default function HomePage() {
   return (
     <main id="main">

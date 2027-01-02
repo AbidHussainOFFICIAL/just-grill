@@ -239,6 +239,19 @@ Research and decisions are in `docs/reviews-booking.md`. In short:
 - **One phone number:** `phones` in `src/data/site.ts` is one placeholder UK number used everywhere (top bar, story, booking
   panel, menu, footer). The Contact Us hours are built from the same service windows as the booking times.
 
+## Why Choose Us and What's On
+
+Research and decisions are in `docs/features-events.md`. In short:
+
+- **Why Choose Us** (`src/data/features.ts`): four specific reasons, each linking to its proof (the menu, the official Food Standards
+  Agency rating site, the story, a private-dining email). On phones they sit two by two. **Every claim is a placeholder: make sure each
+  one is true before launch, especially the hygiene rating (use your real one and link to your own rating page).**
+- **What's On** (`src/data/events.ts`): three recurring evenings (weekly, monthly), each with a day and time, price, short
+  description and a Reserve link, then a private-dining enquiry button (an email). Regular nights never go out of date. A one-off
+  event takes `endsOn: "YYYY-MM-DD"` and disappears after that day; if no event is left the section hides itself. The page is rebuilt
+  once a day for this (`revalidate` in `src/app/page.tsx`). On phones the events are compact rows.
+- There is no blog: the old "View Our Blog" button led nowhere.
+
 ## Forms (demo)
 
 The reservation and newsletter forms are validated in the browser (react-hook-form + zod): red borders, a tinted

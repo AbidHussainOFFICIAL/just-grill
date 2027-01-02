@@ -1,30 +1,45 @@
+import { siteConfig } from "@/data/site";
 import type { EventItem } from "@/types";
 
-const title = "Flavour so good you’ll try to eat with your eyes.";
+/** Private dining: the events section ends with it, and the "Why choose us" section points to it. */
+export const privateDining = { capacity: 30, subject: "Private dining enquiry" } as const;
 
+export const privateDiningEnquiryHref = `${siteConfig.emails.booking.href}?subject=${encodeURIComponent(privateDining.subject)}`;
+
+/**
+ * PLACEHOLDER evenings (invented: replace them with what the restaurant really runs).
+ * Regular nights (every Thursday, the first Friday...) never go out of date. A one-off event gets
+ * `endsOn: "YYYY-MM-DD"` and disappears by itself after that day (the page is rebuilt every day,
+ * see src/app/page.tsx). If no event is left, the whole section is hidden.
+ */
 export const events: EventItem[] = [
   {
     id: 1,
-    subtitle: "Food, Flavour",
-    title,
+    title: "Wine & Small Plates Night",
+    schedule: "Every Thursday · 7:00 pm",
+    price: "£35 per person",
+    description:
+      "Four small plates from the kitchen, each paired with a glass chosen by our sommelier.",
     image: "/images/event-1.jpg",
-    datetime: "2022-09-15",
-    displayDate: "15/09/2022",
+    imageAlt: "A table set with small plates, a carafe of red wine and glasses of juice",
   },
   {
     id: 2,
-    subtitle: "Healthy Food",
-    title,
+    title: "Street Food Supper Club",
+    schedule: "First Friday of the month · 7:30 pm",
+    price: "£28 per person",
+    description: "A shared feast of flatbreads, curries and chutneys from the open kitchen.",
     image: "/images/event-2.jpg",
-    datetime: "2022-09-08",
-    displayDate: "08/09/2022",
+    imageAlt: "Two filled flatbreads on a dark plate",
   },
   {
     id: 3,
-    subtitle: "Recipe",
-    title,
+    title: "Sunday Soup & Bread Class",
+    schedule: "Every Sunday · 11:00 am",
+    price: "£40 per person",
+    description:
+      "Learn two seasonal soups and a loaf with our head pastry chef, then sit down and eat them.",
     image: "/images/event-3.jpg",
-    datetime: "2022-09-03",
-    displayDate: "03/09/2022",
+    imageAlt: "A bowl of steaming vegetable soup",
   },
 ];

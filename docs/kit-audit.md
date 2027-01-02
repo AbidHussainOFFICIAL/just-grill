@@ -165,3 +165,15 @@ hours built from the same service windows.
 The spam trap is clipped to one pixel inside the page (it used to sit 9999px off to the left, which the responsive check rightly
 reported); the phone number no longer breaks across two lines; the date field has room for "mm/dd/yyyy"; and on phones the guests
 and time fields drop their left icon so "2 guests" and the chosen time fit.
+
+## 10. Why Choose Us and What's On (new work)
+
+Research and decisions are in `docs/features-events.md`. Built: four specific, linked reasons (two by two on phones), an events section of
+recurring evenings that cannot go stale and hides expired one-off events, a private-dining enquiry in place of the empty blog button, and
+three icons added to the iconography kit page.
+
+### Why Choose Us and What's On: first look in a browser
+
+A type error (an icon size of 14 when the icon set only has 16, 20, 24, 32, 48 and 64) stopped the production build; it is fixed. On desktop the
+event links now line up along the bottom of the cards, and the private-dining button reads "Private Dining Enquiry" so it fits on one
+line on phones.
